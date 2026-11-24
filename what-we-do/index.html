@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Brand strategy, product design and web development from CS. Creative Studio.">
+  <title>What we do — CS. Creative Studio</title>
+  <link rel="icon" href="../media/logo.svg">
+  <link rel="stylesheet" href="../vendor/lenis.css">
+  <link rel="stylesheet" href="../studio.css">
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../vendor/gsap.min.js"></script>
+  <script defer src="../vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../vendor/lenis.min.js"></script>
+  <script defer src="../studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-ru="К содержанию">Skip to content</span></a>
+<header class="site-header">
+  <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><span data-ru="Меню">Menu</span></button><noscript><a href="../what-we-do/" aria-current="page"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
+  <a class="logo" href="../index.html" aria-label="CS. Creative Studio"><img src="../media/logo.svg" alt="CS." width="56" height="28"></a>
+  <div class="tools"><button id="lang" type="button" aria-label="Переключить на русский">RU</button><a class="talk" href="#contact"><span data-ru="Связаться">Contact</span></a></div>
+</header>
+<dialog class="site-menu" id="site-menu" aria-labelledby="menu-title" data-lenis-prevent>
+  <div class="menu-bar">
+    <button class="menu-button" type="button" data-menu-close autofocus><span data-ru="Закрыть">Close</span><span class="menu-icon menu-icon--close" aria-hidden="true"></span></button>
+    <a class="logo" href="../index.html" aria-label="CS. Creative Studio"><img src="../media/logo.svg" alt="CS." width="56" height="28"></a>
+    <a class="menu-contact" href="#contact"><span data-ru="Связаться">Contact</span></a>
+  </div>
+  <div class="menu-body">
+    <nav class="menu-nav" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="visually-hidden"><span data-ru="Навигация">Navigation</span></h2>
+      <a href="../index.html"><span data-ru="Главная">Home</span></a>
+      <a href="../work/"><span data-ru="Работы">Work</span></a>
+      <a href="../what-we-do/" aria-current="page"><span data-ru="Что мы делаем">What we do</span></a>
+      <a href="../about/"><span data-ru="О студии">About the studio</span></a>
+      <a href="#contact"><span data-ru="Связаться">Get in touch</span></a>
+    </nav>
+    <a class="menu-feature" href="../case-football-analytics.html">
+      <img data-src="../media/pitch.webp" alt="" width="758" height="424">
+      <span><span data-ru="Футбольная аналитика">Football analytics</span></span>
+    </a>
+    <div class="menu-cases">
+      <h2><span data-ru="Кейсы">Case studies</span></h2>
+      <a href="../case-football-analytics.html"><span data-ru="Футбольная аналитика">Football analytics</span></a>
+      <a href="../case-sporttech-startup.html"><span data-ru="SportTech">SportTech</span></a>
+      <a href="../case-cniime.html"><span data-ru="ЦНИИМЭ">CNIIME</span></a>
+      <a href="../case-loyalty-guide.html"><span data-ru="Славянский">Slavyanskiy</span></a>
+    </div>
+  </div>
+</dialog>
+<main id="main">
+<section class="service-hero section">
+  <div class="service-heading">
+    <p class="page-label" data-load><span data-ru="Что мы делаем">What we do</span></p>
+    <h1 data-load><span data-ru="Проектируем то, чем пользуются.">We design what people use.</span></h1>
+    <p class="page-lead" data-load><span data-ru="CS. объединяет стратегию, дизайн и разработку, чтобы запускать сайты и цифровые продукты.">CS. brings strategy, brand and development together to launch websites and digital products.</span></p>
+    <a class="outline-link" href="#services" data-load><span data-ru="Смотреть услуги">Explore services</span></a>
+  </div>
+  <div class="service-art" data-load-media><picture><source media="(max-width:600px)" srcset="../media/hero-mobile.webp"><img width="1280" height="724" fetchpriority="high" src="../media/hero.webp" alt=""></picture></div>
+</section>
+<section id="services" class="section service-scenarios">
+  <div data-reveal><h2><span data-ru="С чем мы помогаем">Where we can help</span></h2><p class="page-lead"><span data-ru="Начинаем с решения, которое вам предстоит принять. От него зависит состав работ.">Start with the decision you’re facing. We’ll shape the work around it.</span></p></div>
+  <div class="scenario-grid"><article data-reveal><h3><span data-ru="Определить, куда развивать идею">Give a new idea a clear direction</span></h3><p><span data-ru="Когда проблема понятна, а предложение ещё формируется, мы изучаем аудиторию, уточняем позиционирование и прототипируем ключевой сценарий. Так появляется гипотеза, которую можно проверить.">When you know the problem but the offer is still fuzzy, we map the audience, find the strongest positioning and prototype the key journey. You get a direction you can test.</span></p></article>
+<article data-reveal><h3><span data-ru="Запустить бренд и сайт">Launch a brand and website together</span></h3><p><span data-ru="Разрабатываем айдентику, структуру страниц и визуальный язык вместе. Так бренд звучит последовательно от первого знакомства до заявки.">We build the identity, page structure and visual language together so the experience feels consistent from the first impression to the first enquiry.</span></p></article>
+<article data-reveal><h3><span data-ru="Упростить сложный продукт">Make a complex product easier to use</span></h3><p><span data-ru="Превращаем большие объёмы данных и сложные процессы в понятные интерфейсы. Вместе выбираем главные сценарии и собираем вокруг них дизайн-систему.">We turn dense data and complicated workflows into interfaces people can learn. Together, we prioritise the flows that matter and build a design system around them.</span></p></article>
+<article data-reveal><h3><span data-ru="Обновить сайт, который перерос первую версию">Improve a site that has outgrown its first version</span></h3><p><span data-ru="Проверяем навигацию, контент, доступность и скорость. Перепроектируем места, где пользователи спотыкаются, и доводим изменения до релиза.">We review navigation, content, accessibility and performance, then redesign the parts that cause friction and carry the improvements through development.</span></p></article></div>
+</section>
+<section class="section discipline-band"><h2 data-reveal><span data-ru="Направления">Capabilities</span></h2>
+  <div class="discipline-grid"><div data-reveal><h3><span data-ru="Стратегия">Strategy</span></h3><ul><li><span data-ru="Аудитория и позиционирование">Audience & positioning</span></li><li><span data-ru="Концепция продукта и сценарии">Product concept & user journeys</span></li><li><span data-ru="Структура контента и прототипы">Content structure & prototypes</span></li></ul></div>
+<div data-reveal><h3><span data-ru="Дизайн">Design</span></h3><ul><li><span data-ru="Айдентика и визуальный язык">Brand identity & visual language</span></li><li><span data-ru="UX/UI сайтов и приложений">UX/UI for websites and apps</span></li><li><span data-ru="Дизайн-системы и анимация">Design systems & motion</span></li></ul></div>
+<div data-reveal><h3><span data-ru="Разработка">Development</span></h3><ul><li><span data-ru="Адаптивный фронтенд">Responsive frontend</span></li><li><span data-ru="No-code и заказная разработка">No-code & custom implementation</span></li><li><span data-ru="Запуск, тестирование и поддержка">Launch, QA & ongoing support</span></li></ul></div></div>
+</section>
+<section class="section service-proof"><div data-reveal><h2><span data-ru="Недавние проекты">Recent work</span></h2><a class="outline-link" href="../work/"><span data-ru="Всё портфолио">See the portfolio</span></a></div>
+  <div class="proof-grid"><article data-reveal><a href="../case-football-analytics.html"><div class="frame"><img src="../media/football.webp" alt="" width="1000" height="660" loading="lazy" decoding="async"></div><h3><span data-ru="Футбольная аналитика">Football analytics</span></h3><p><span data-ru="Сделали матчевые данные понятными для профессиональных клубов.">Making complex match data usable for professional clubs.</span></p></a></article><article data-reveal><a href="../case-cniime.html"><div class="frame"><img src="../media/cniime.webp" alt="" width="1000" height="660" loading="lazy" decoding="async"></div><h3><span data-ru="ЦНИИМЭ">CNIIME</span></h3><p><span data-ru="Единый визуальный язык для исследовательского института и его сайта.">One visual system for a research institute and its website.</span></p></a></article></div>
+</section>
+</main>
+<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект.">Let’s talk.</span></h2><div><a href="https://t.me/crazysteaks">Telegram</a><a href="mailto:email@gmail.com"><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567">+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="../privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer>
+</body></html>

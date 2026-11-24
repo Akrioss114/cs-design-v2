@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Projects from CS. Creative Studio.">
+  <title>Work — CS. Creative Studio</title>
+  <link rel="icon" href="../media/logo.svg">
+  <link rel="stylesheet" href="../vendor/lenis.css">
+  <link rel="stylesheet" href="../studio.css">
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../vendor/gsap.min.js"></script>
+  <script defer src="../vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../vendor/lenis.min.js"></script>
+  <script defer src="../studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-ru="К содержанию">Skip to content</span></a>
+<header class="site-header">
+  <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><span data-ru="Меню">Menu</span></button><noscript><a href="../what-we-do/"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
+  <a class="logo" href="../index.html" aria-label="CS. Creative Studio"><img src="../media/logo.svg" alt="CS." width="56" height="28"></a>
+  <div class="tools"><button id="lang" type="button" aria-label="Переключить на русский">RU</button><a class="talk" href="#contact"><span data-ru="Связаться">Contact</span></a></div>
+</header>
+<dialog class="site-menu" id="site-menu" aria-labelledby="menu-title" data-lenis-prevent>
+  <div class="menu-bar">
+    <button class="menu-button" type="button" data-menu-close autofocus><span data-ru="Закрыть">Close</span><span class="menu-icon menu-icon--close" aria-hidden="true"></span></button>
+    <a class="logo" href="../index.html" aria-label="CS. Creative Studio"><img src="../media/logo.svg" alt="CS." width="56" height="28"></a>
+    <a class="menu-contact" href="#contact"><span data-ru="Связаться">Contact</span></a>
+  </div>
+  <div class="menu-body">
+    <nav class="menu-nav" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="visually-hidden"><span data-ru="Навигация">Navigation</span></h2>
+      <a href="../index.html"><span data-ru="Главная">Home</span></a>
+      <a href="../work/" aria-current="page"><span data-ru="Работы">Work</span></a>
+      <a href="../what-we-do/"><span data-ru="Что мы делаем">What we do</span></a>
+      <a href="../about/"><span data-ru="О студии">About the studio</span></a>
+      <a href="#contact"><span data-ru="Связаться">Get in touch</span></a>
+    </nav>
+    <a class="menu-feature" href="../case-football-analytics.html">
+      <img data-src="../media/pitch.webp" alt="" width="758" height="424">
+      <span><span data-ru="Футбольная аналитика">Football analytics</span></span>
+    </a>
+    <div class="menu-cases">
+      <h2><span data-ru="Кейсы">Case studies</span></h2>
+      <a href="../case-football-analytics.html"><span data-ru="Футбольная аналитика">Football analytics</span></a>
+      <a href="../case-sporttech-startup.html"><span data-ru="SportTech">SportTech</span></a>
+      <a href="../case-cniime.html"><span data-ru="ЦНИИМЭ">CNIIME</span></a>
+      <a href="../case-loyalty-guide.html"><span data-ru="Славянский">Slavyanskiy</span></a>
+    </div>
+  </div>
+</dialog>
+<main id="main">
+<section class="section page-intro"><p class="page-label" data-load><span data-ru="Работы">Work</span></p><h1 data-load><span data-ru="Избранные проекты.">Selected projects.</span></h1><p class="page-lead" data-load><span data-ru="Айдентика, сайты и цифровые продукты студии CS.">Brand identities, websites and digital products by CS. Creative Studio.</span></p></section><section class="work section" id="work"><div class="work-top"><h2 class="visually-hidden"><span data-ru="Избранные работы">Selected work</span></h2><div class="filters" role="group" aria-label="Project categories"><button data-filter="all" aria-pressed="true"><span data-ru="Все">All</span></button><button data-filter="brand" aria-pressed="false"><span data-ru="Бренд">Brand</span></button><button data-filter="digital" aria-pressed="false"><span data-ru="Digital">Digital</span></button><button data-filter="print" aria-pressed="false"><span data-ru="Печать">Print</span></button></div></div>
+<div class="gallery"><article class="project" data-type="digital"><a href="../case-football-analytics.html"><div class="frame"><img loading="lazy" width="1000" height="660" src="../media/football.webp" alt=""></div><div class="caption"><h3 data-ru="Футбольная аналитика">Football analytics</h3><span data-ru="Продуктовый дизайн · SaaS">Product design · SaaS</span></div></a></article>
+<article class="project" data-type="brand digital"><a href="../case-sporttech-startup.html"><div class="frame"><img loading="lazy" width="1000" height="660" src="../media/sporttech.webp" alt=""></div><div class="caption"><h3 data-ru="SportTech">SportTech</h3><span data-ru="Айдентика · Сайт">Identity · Website</span></div></a></article>
+<article class="project" data-type="brand digital"><a href="../case-cniime.html"><div class="frame"><img loading="lazy" width="1000" height="660" src="../media/cniime.webp" alt=""></div><div class="caption"><h3 data-ru="ЦНИИМЭ">CNIIME</h3><span data-ru="НИИ · Айдентика">Research institute · Identity</span></div></a></article>
+<article class="project" data-type="print digital"><a href="../case-loyalty-guide.html"><div class="frame"><img loading="lazy" width="1000" height="660" src="../media/loyalty.webp" alt=""></div><div class="caption"><h3 data-ru="Славянский">Slavyanskiy</h3><span data-ru="Программа лояльности · Печать">Loyalty program · Print</span></div></a></article>
+<article class="project" data-type="digital"><div><div class="frame"><img loading="lazy" width="1000" height="660" src="../media/kyc.webp" alt=""></div><div class="caption"><h3 data-ru="Аренда недвижимости в Дубае">Dubai property leasing</h3><span data-ru="Цифровая анкета · KYC">Digital onboarding · KYC</span></div></div></article></div></section>
+</main>
+<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект.">Let’s talk.</span></h2><div><a href="https://t.me/crazysteaks">Telegram</a><a href="mailto:email@gmail.com"><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567">+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="../privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer>
+</body></html>
