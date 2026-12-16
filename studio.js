@@ -1,81 +1,16 @@
-const slides = [
-  {
-    en: ['Brand &', 'product design.'],
-    ru: ['Бренды', 'и продукты.'],
-    desc: [
-      'We shape identities, websites and digital products from the first sketch to launch.',
-      'Создаём айдентику, сайты и цифровые продукты. От первого эскиза до запуска.'
-    ],
-    link: '#work',
-    cta: ['Explore our work', 'Смотреть работы'],
-    name: ['Studio', 'Студия']
-  },
-  {
-    en: ['Football', 'intelligence.'],
-    ru: ['Данные', 'в игре.'],
-    desc: [
-      'An analytics platform built for professional football clubs.',
-      'Платформа спортивной аналитики для профессиональных футбольных клубов.'
-    ],
-    link: 'case-football-analytics.html',
-    cta: ['View case', 'Открыть кейс'],
-    name: ['Football', 'Футбол']
-  },
-  {
-    en: ['Loyalty', 'in print.'],
-    ru: ['Гид для', 'покупателей.'],
-    desc: [
-      'A printed and digital guide to a grocery loyalty program.',
-      'Печатный и цифровой гид по программе лояльности сети магазинов.'
-    ],
-    link: 'case-loyalty-guide.html',
-    cta: ['View case', 'Открыть кейс'],
-    name: ['Loyalty guide', 'Гид']
-  }
-];
-
 const hero = document.querySelector('.hero');
-const titles = [...document.querySelectorAll('.hero h1 .line > span')];
-const covers = [...document.querySelectorAll('.hero .cover')];
-const buttons = [...document.querySelectorAll('.hero .thumb')];
 const language = document.querySelector('#lang');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let active = 0;
-let requestedSlide = 0;
 let lang = 'en';
 try { lang = localStorage.getItem('cs-lang') === 'ru' ? 'ru' : 'en'; } catch {}
 const translated = [...document.querySelectorAll('[data-ru]')];
-for (const element of translated) element.dataset.en = element.textContent;
-
-function renderSlide(animate) {
-  if (!hero) return;
-  const slide = slides[active];
-  const index = lang === 'ru' ? 1 : 0;
-  titles.forEach((el, i) => { el.textContent = slide[lang][i]; });
-  hero.querySelector('.hero-copy p').textContent = slide.desc[index];
-  const link = hero.querySelector('.hero-cta');
-  link.href = slide.link;
-  link.firstElementChild.textContent = slide.cta[index];
-  hero.classList.toggle('dark', active !== 0);
-  buttons.forEach((button, i) => {
-    covers[i].classList.toggle('current', i === active);
-    button.setAttribute('aria-pressed', String(i === active));
-    button.setAttribute('aria-label', slides[i].name[index]);
-  });
-  if (animate && !reduced.matches && window.gsap) {
-    gsap.fromTo(titles, { yPercent: 100 }, {
-      yPercent: 0, stagger: .065, duration: .66, ease: 'power3.out',
-      overwrite: true, clearProps: 'transform'
-    });
-  }
-}
+for (const element of translated) element.dataset.en ??= element.textContent;
 
 function setLanguage() {
   document.documentElement.lang = lang;
   translated.forEach(el => { el.textContent = el.dataset[lang]; });
   language.textContent = lang === 'ru' ? 'EN' : 'RU';
   language.setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Переключить на русский');
-  renderSlide(false);
 }
 setLanguage();
 language.addEventListener('click', () => {
@@ -84,24 +19,6 @@ language.addEventListener('click', () => {
   setLanguage();
   window.ScrollTrigger?.refresh();
 });
-buttons.forEach((button, i) => button.addEventListener('click', async () => {
-  requestedSlide = i;
-  if (active === i) return;
-  const image = covers[i].querySelector('img[data-src]');
-  if (image) {
-    if (!image.hasAttribute('src')) image.src = image.dataset.src;
-    try { await image.decode(); } catch {
-      if (!image.naturalWidth) {
-        image.removeAttribute('src');
-        return;
-      }
-    }
-  }
-  if (requestedSlide !== i) return;
-  active = i;
-  renderSlide(true);
-}));
-
 const menu = document.querySelector('.site-menu');
 const menuButton = document.querySelector('[data-menu-open]');
 if (menu && menuButton && typeof menu.showModal === 'function') {
@@ -248,7 +165,7 @@ function openHero() {
   }, expand)
     .from('.backdrops', { scale: 1.09, duration: full + .35, ease: 'power2.out', clearProps: 'transform' }, 0)
     .from('.hero-copy', { opacity: 0, duration: .42, clearProps: 'opacity' }, showWords ? full - .36 : .12)
-    .from('.site-header, .hero-cta, .thumb', {
+    .from('.site-header, .hero-cta', {
       opacity: 0, y: 12, stagger: .045, duration: .45, ease: 'power3.out', clearProps: 'transform,opacity'
     }, full - .05);
   for (const event of ['focusin', 'pointerdown', 'scroll', 'pagehide']) {

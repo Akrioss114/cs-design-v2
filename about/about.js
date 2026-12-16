@@ -115,11 +115,6 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     root.classList.add('moving');
-    if (!location.hash && !root.hasAttribute('data-menu-entry') && !scrollY) {
-      gsap.timeline({defaults:{ease:'power3.out'}})
-        .from('.type-row > span',{yPercent:24,opacity:0,duration:.88,stagger:.07,clearProps:'transform,opacity'})
-        .from('.read-on',{opacity:0,duration:.5,clearProps:'opacity'},.58);
-    }
     gsap.fromTo('.iris',{clipPath:'inset(49.99% 49.99% round 1vw)'},{
       clipPath:'inset(0% 0% round 0vw)',ease:'power2.inOut',
       scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom bottom',scrub:true}

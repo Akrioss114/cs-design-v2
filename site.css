@@ -194,7 +194,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 
 @media (pointer:coarse), (max-width:760px) {
   #lang { min-width:40px; min-height:44px; }
-  .filters button,.menu-button,.menu-nav a,.menu-cases a,.thumb,.tools .talk,.menu-contact { min-height:44px; }
+  .filters button,.menu-button,.menu-nav a,.menu-cases a,.tools .talk,.menu-contact { min-height:44px; }
   .menu-nav a { display:flex; align-items:center; }
   .menu-cases a { display:inline-flex; align-items:center; }
   .menu-body { align-content:safe center; }
@@ -205,5 +205,4 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .menu-button { padding-inline:7px; }
   .site-header .tools { gap:0; }
   .menu-contact,.site-header .talk { padding-inline:7px; font-size:13px; }
-  .thumb { gap:4px; padding-right:6px; }
 }

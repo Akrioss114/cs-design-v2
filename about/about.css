@@ -65,7 +65,7 @@ h1:lang(ru) { font-size:min(10.2vw,21svh); }
 figcaption { margin-top:12px; }
 figcaption::after { content:"↗"; float:right; }
 @media (max-width:760px) {
-  .masthead { min-height:80svh; padding:130px 0 70px; }
+  .masthead { padding:130px 0 70px; }
   .read-on { margin-top:42px; }
   #story { padding-top:14vw; }
   .film { width:76%; height:100vw; }
@@ -89,7 +89,13 @@ figcaption::after { content:"↗"; float:right; }
 @media (prefers-reduced-motion:no-preference) {
   html:not([data-leaving]):not(:has(.site-menu[open])) .front { view-transition-name:photo; }
   .moving .opening { height:155svh; }
-  .moving .masthead { min-height:100svh; }
+  html:not([data-menu-entry]) .type-row > span {
+    animation:studio-title-in .88s cubic-bezier(.165,.84,.44,1) backwards;
+  }
+  html:not([data-menu-entry]) .type-row + .type-row > span { animation-delay:.07s; }
+  html:not([data-menu-entry]) .read-on { animation:studio-story-in .5s .58s backwards; }
+  @keyframes studio-title-in { from { opacity:0; transform:translateY(24%); } }
+  @keyframes studio-story-in { from { opacity:0; } }
   .moving .front { height:100svh; }
   @media(max-width:760px) { .moving .opening { height:140svh; } }
 }
