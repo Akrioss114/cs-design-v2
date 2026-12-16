@@ -164,18 +164,9 @@ if (menu && menuButton && typeof menu.showModal === 'function') {
 
   // Warm up the destination while the visitor is choosing a section.
   const prefetched = new Set();
-  const media = new URL('media/', document.currentScript.src);
-  menuButton.addEventListener('click', () => {
-    if (navigator.connection?.saveData) return;
-    for (const plate of ['work-cover', 'design-cover', 'studio-cover']) {
-      const img = new Image();
-      img.fetchPriority = 'low';
-      img.src = new URL(plate + '.webp', media);
-    }
-  }, { once: true });
   function preparePage(event) {
     const link = event.target.closest('a[href]');
-    if (!link || link.hash || prefetched.has(link.href) || navigator.connection?.saveData) return;
+    if (!link || link.hash || prefetched.has(link.href) || navigator.connection?.saveData || /(^|-)2g/.test(navigator.connection?.effectiveType)) return;
     prefetched.add(link.href);
     const hint = document.createElement('link');
     hint.rel = 'prefetch';

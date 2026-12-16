@@ -380,11 +380,12 @@ const placeholders = {
   }
 };
 
-let currentLang = localStorage.getItem("cs-lang") || "en";
+let currentLang = "en";
+try { currentLang = localStorage.getItem("cs-lang") || "en"; } catch {}
 
 function setLanguage(lang) {
   currentLang = lang;
-  localStorage.setItem("cs-lang", lang);
+  try { localStorage.setItem("cs-lang", lang); } catch {}
 
   const dict = lang === "ru" ? translations.ru : translations.en;
   const placeholderDict = lang === "ru" ? placeholders.ru : placeholders.en;

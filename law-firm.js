@@ -18,9 +18,15 @@
   document.querySelector('#lang').addEventListener('click', measure);
 
 
-  function show(index) {
+  let request = 0;
+  async function show(index) {
     const next = (index + screens.length) % screens.length;
+    const id = ++request;
     if (next === current) return;
+    const image = screens[next];
+    image.loading = "eager";
+    try { await image.decode(); } catch { if (!image.naturalWidth) return; }
+    if (id !== request) return;
     if (reveal) {
       reveal.onfinish = null;
       reveal.cancel();

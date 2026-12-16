@@ -7,7 +7,6 @@
   <title>Law Firm — CS. Creative Studio</title>
   <meta name="description" content="How CS. designed and built a law firm’s website. Explore the firm’s website on desktop and mobile.">
   <link rel="icon" href="media/logo.svg">
-  <link rel="preload" href="media/law-firm/monitor.webp" as="image">
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="site.css">
@@ -67,7 +66,7 @@
         <div><dt data-ru="Что сделали">Deliverables</dt><dd data-ru="Структура, дизайн, разработка">Information architecture, design, development</dd></div>
       </dl>
     </div>
-    <div class="law-cover"><img src="media/law-firm/monitor.webp" width="2090" height="1176" alt="Law Firm" fetchpriority="high"></div>
+    <div class="law-cover"><picture><source media="(max-width: 700px)" srcset="media/law-firm/monitor-mobile.webp"><img src="media/law-firm/monitor.webp" width="2090" height="1176" alt="Law Firm" fetchpriority="high"></picture></div>
   </section>
   <section class="law-lead">
     <h2 data-ru="О проекте">Introduction</h2>
@@ -82,10 +81,10 @@
       <p data-ru="Услугу можно найти по задаче или отрасли.">Find a service by legal need or industry.</p>
       <div class="law-demo">
         <div class="law-slides">
-          <img src="media/law-firm/home.webp" alt="Law Firm — Главная" draggable="false">
-          <img src="media/law-firm/navigation.webp" alt="Law Firm — Услуги" draggable="false" hidden>
-          <img src="media/law-firm/practice.webp" alt="Law Firm — Практики" draggable="false" hidden>
-          <img src="media/law-firm/industries.webp" alt="Law Firm — Индустрии" draggable="false" hidden>
+          <img loading="lazy" decoding="async" src="media/law-firm/home.webp" alt="Law Firm — Главная" draggable="false">
+          <img loading="lazy" decoding="async" src="media/law-firm/navigation.webp" alt="Law Firm — Услуги" draggable="false" hidden>
+          <img loading="lazy" decoding="async" src="media/law-firm/practice.webp" alt="Law Firm — Практики" draggable="false" hidden>
+          <img loading="lazy" decoding="async" src="media/law-firm/industries.webp" alt="Law Firm — Индустрии" draggable="false" hidden>
         </div>
         <div class="law-controls" role="group" aria-label="Law Firm">
           <button aria-pressed="true" data-ru="Главная">Home</button>

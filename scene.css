@@ -86,8 +86,10 @@
   position: absolute; top: 0; left: 0; transform-origin: top left;
   overflow: hidden;
 }
+picture { display:block; }
+.frame > picture, .device > picture, .law-cover > picture { height:100%; width:100%; }
 .device { width: 1672px; height: 941px; }
-.device > img { display: block; width: 100%; height: 100%; }
+.device img { display: block; width: 100%; height: 100%; }
 .display { width: 1280px; height: 800px; background: #ecebe8; }
 .display svg { display: block; width: 100%; height: 100%; }
 .display::after {
@@ -102,7 +104,7 @@
 @media (scripting: none) {
   .display { display: none; }
   .device { width: 100%; height: 100%; }
-  .device > img { object-fit: cover; }
+  .device img { object-fit: cover; }
 }
 
 /* Gallery cards expand in place. Text links reveal the same image from the centre. */

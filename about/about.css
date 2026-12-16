@@ -1,6 +1,6 @@
 @font-face {
   font-family: Cormorant;
-  src: url("../media/law-firm/cormorant.ttf") format("truetype");
+  src: url("../media/law-firm/cormorant.woff2") format("woff2");
   font-weight: 300 700;
   font-display: swap;
 }
@@ -20,7 +20,7 @@
 h1, .story-type, #main h2:not(.byline), .bio h3 {
   font:400 5.5vw/.99 var(--serif); letter-spacing:-.055em;
 }
-h1 { font-size:min(11.5vw,22svh); letter-spacing:-.04em; }
+h1 { font-size:min(11vw,22svh); letter-spacing:-.04em; }
 h1:lang(ru) { font-size:min(10.2vw,21svh); }
 .type-row { display:flex; align-items:center; justify-content:center; gap:.14em; white-space:nowrap; }
 .type-row + .type-row { margin-top:.08em; }
@@ -117,8 +117,8 @@ figcaption::after { content:"↗"; float:right; }
   .projects-row a:nth-child(even) { margin-top:-4vw; }
 }
 @media(max-width:620px) and (orientation:portrait) {
-  h1 { font-size:min(12.3vw,15svh); }
-  h1:lang(ru) { font-size:min(10.5vw,14svh); }
+  h1 { font-size:min(11.6vw,15svh); }
+  h1:lang(ru) { font-size:min(10.2vw,14svh); }
   .masthead { padding:100px 0 30px; }
   .read-on { margin-top:28px; }
 }

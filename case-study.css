@@ -75,3 +75,8 @@ figcaption { margin-top: .7rem; color: #514f48; font-size: .875rem; }
     @keyframes drift { from { transform: translateY(16px); } to { transform: none; } }
   }
 }
+
+@media (max-width:520px) {
+  .privacy__title:lang(ru) { font-size:8.6vw; letter-spacing:-.05em; }
+  .footer-links { flex-wrap:wrap; row-gap:12px; }
+}

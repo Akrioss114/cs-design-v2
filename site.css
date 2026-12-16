@@ -191,3 +191,19 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .intro-words span:nth-child(2) { left: 2vw; top: calc(18% + 7.4vw); }
 .intro-words span:last-child { left: 69vw; top: 30%; }
 .intro-words:lang(ru) { font-size: 6.2vw; }
+
+@media (pointer:coarse), (max-width:760px) {
+  #lang { min-width:40px; min-height:44px; }
+  .filters button,.menu-button,.menu-nav a,.menu-cases a,.thumb,.tools .talk,.menu-contact { min-height:44px; }
+  .menu-nav a { display:flex; align-items:center; }
+  .menu-cases a { display:inline-flex; align-items:center; }
+  .menu-body { align-content:safe center; }
+  .hero-inner { padding-bottom:max(20px,env(safe-area-inset-bottom)); }
+}
+@media(max-width:380px) {
+  .site-header,.menu-bar { padding-inline:9px; gap:4px; }
+  .menu-button { padding-inline:7px; }
+  .site-header .tools { gap:0; }
+  .menu-contact,.site-header .talk { padding-inline:7px; font-size:13px; }
+  .thumb { gap:4px; padding-right:6px; }
+}
