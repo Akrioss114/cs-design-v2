@@ -91,7 +91,10 @@ picture { display:block; }
 .device { width: 1672px; height: 941px; }
 .device img { display: block; width: 100%; height: 100%; }
 .display { width: 1280px; height: 800px; background: #ecebe8; }
-.display svg { display: block; width: 100%; height: 100%; }
+.display svg, .display > img { display: block; width: 100%; height: 100%; object-fit:fill; }
+.case-page .archive-photos { max-width: calc(958px + min(1.55vw, 24px)); margin-inline:auto; }
+.case-page .archive-photos figure { max-width:479px; width:100%; margin-inline:auto; }
+.case-page .website-mockups { max-width:1024px; margin-inline:auto; }
 .display::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(124deg, #fff2, #0001 60%, #ffefd611), linear-gradient(110deg, transparent 66%, #fff1 66.2%, transparent 83%);
