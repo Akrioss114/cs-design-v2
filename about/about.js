@@ -9,55 +9,78 @@
   }
   updateNames();
   document.querySelector('#lang').addEventListener('click',updateNames);
-  const tabs = [...document.querySelectorAll('.process-tabs button')];
-  const phases = [...document.querySelectorAll('.phase')];
-  const stage = document.querySelector('.process-stage');
-  let current = 0;
-  function showPhase(index, focus = false) {
-    const selected = (index + tabs.length) % tabs.length;
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', i === selected);
-      tab.tabIndex = i === selected ? 0 : -1;
-      phases[i].hidden = i !== selected;
-    });
-    if (focus) tabs[selected].focus({preventScroll:true});
-    if (current !== selected && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const panel = phases[selected];
-      panel.querySelector('.phase-image').animate(
-        [{opacity:.35, transform:'translateY(10px)'},{opacity:1, transform:'none'}],
-        {duration:460, easing:'cubic-bezier(.2,.7,.2,1)'});
-      panel.querySelector('.phase-copy').animate(
-        [{opacity:0, transform:'translateY(12px)'},{opacity:1, transform:'none'}],
-        {duration:370, easing:'ease-out'});
+  // The drawing is 540 viewport units tall. Sample the same curve for the
+  // path and the cursor, so the tip stays on the line at every screen ratio.
+  function processJourney() {
+    const section = document.querySelector('#process');
+    const stage = section.querySelector('.journey');
+    const sheet = section.querySelector('.sheet');
+    const face = section.querySelector('.pointer-face');
+    const shadow = section.querySelector('.pointer-shade');
+    const trace = section.querySelector('.trace');
+    const board = section.querySelector('.artboard');
+    const marks = [...section.querySelectorAll('.waypoint')];
+    const rows = [...section.querySelectorAll('li')];
+    const stops = [60,148,236,324];
+    const clamp = v => Math.max(0,Math.min(1,v));
+    function ease(t) { t=clamp(t); return t*t*(3-2*t); }
+    function xAt(y) {
+      return 62 - 26*ease((y-63)/82) + 26*ease((y-151)/82)
+        - 26*ease((y-239)/82) + 20*ease((y-327)/72);
     }
-    current = selected;
-  }
-  tabs.forEach((tab,i) => {
-    tab.addEventListener('click', () => showPhase(i));
-    tab.addEventListener('keydown', e => {
-      const index = {ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
-      if (index === undefined) return;
-      e.preventDefault();
-      showPhase(index,true);
+    const lineEnd=416;
+    const path = Array.from({length:lineEnd+1},(_,y) => xAt(y).toFixed(3)+' '+y).join(' L');
+    section.querySelectorAll('.guide path').forEach(line=>line.setAttribute('d','M'+path));
+    marks.forEach((mark,i) => {
+      mark.style.left=xAt(stops[i])+'%';
+      mark.style.top=stops[i]/5.4+'%';
     });
-  });
-  stage.querySelectorAll('button').forEach((button,i) => {
-    button.addEventListener('click', () => showPhase(current + (i ? 1 : -1)));
-  });
-  let origin;
-  stage.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.target.closest('button')) return;
-    stage.setPointerCapture(e.pointerId);
-    origin = [e.clientX,e.clientY];
-  });
-  stage.addEventListener('pointercancel', () => {origin = null;});
-  stage.addEventListener('pointerup', e => {
-    if (!origin) return;
-    const dx = e.clientX - origin[0], dy = e.clientY - origin[1];
-    origin = null;
-    if (Math.abs(dx) > Math.max(40,Math.abs(dy)*1.4)) showPhase(current + (dx < 0 ? 1 : -1));
-  });
-
+    section.classList.add('tracking');
+    let ratio, width, height, current=-1;
+    function measure() {
+      height=stage.clientHeight;
+      width=sheet.clientWidth;
+      ratio=width/height;
+    }
+    function draw(p) {
+      const y=55+400*(.78*p+.22*p**4);
+      const lift=ease((y-389)/66);
+      const x=xAt(y);
+      const tilt=-Math.atan((xAt(y+1)-xAt(y-1))*.5*ratio)*180/Math.PI;
+      const ty=45-y;
+      sheet.style.transform='translate3d(0,'+ty/5.4+'%,0)';
+      trace.style.clipPath='inset(0 0 '+(100-Math.min(y,lineEnd)*100/lineEnd)+'% 0)';
+      const place='translate3d('+((x-52)*width/100)+'px,0,0) translate(-6%,-4%) ';
+      const angle='rotate('+(tilt*.78+5*lift)+'deg) ';
+      face.style.transform=place+angle+'scale('+(1+lift*.36)+')';
+      const offset=height*(.02+.115*lift);
+      shadow.style.transform=place+'translate('+(-offset*.8)+'px,'+offset+'px) '+angle+'scale('+(1-.22*lift)+')';
+      shadow.style.opacity=.76-.57*lift;
+      shadow.style.filter='brightness(0) blur('+(5+13*lift)+'px)';
+      board.style.opacity=ease((y-411)/40);
+      const active=Math.max(0,stops.filter(stop=>y>=stop-7).length-1);
+      if (active===current) return;
+      current=active;
+      rows.forEach((row,i)=>{
+        row.classList.toggle('passed',i<active);
+        if(i===active) row.setAttribute('aria-current','step');
+        else row.removeAttribute('aria-current');
+        marks[i].classList.toggle('passed',i<=active);
+      });
+    }
+    measure();
+    const state = { progress:0 };
+    draw(0);
+    gsap.to(state,{progress:1,ease:'none',onUpdate:()=>draw(state.progress),
+      scrollTrigger:{trigger:section,start:'top top',end:'bottom bottom',scrub:.2,
+        onRefresh:()=>{measure();draw(state.progress);}}});
+    return () => {
+      section.classList.remove('tracking');
+      rows.forEach(row=>{row.removeAttribute('aria-current'); row.classList.remove('passed');});
+      marks.forEach(mark=>mark.classList.remove('passed'));
+      for(const el of [sheet,face,shadow,board,trace]) el.removeAttribute('style');
+    };
+  }
   const strip = document.querySelector('.projects-row');
   const [prev, next] = document.querySelectorAll('.rail-nav button');
   function updateArrows() {
@@ -111,7 +134,8 @@
     for(const img of document.querySelectorAll('.portrait img')) {
       gsap.to(img,{yPercent:-7,ease:'none',scrollTrigger:{trigger:img.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
     }
+    const resetProcess = processJourney();
     ScrollTrigger.refresh();
-    return () => root.classList.remove('moving');
+    return () => { resetProcess(); root.classList.remove('moving'); };
   });
 })();

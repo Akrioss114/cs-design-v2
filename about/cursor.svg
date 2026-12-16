@@ -1,0 +1,30 @@
+<svg viewBox="0 0 180 206" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="edge" x1=".05" y1=".25" x2=".98" y2=".64">
+      <stop stop-color="#ffb092"/><stop offset=".12" stop-color="#e74e2e"/><stop offset=".33" stop-color="#802315"/>
+      <stop offset=".5" stop-color="#fd8053"/><stop offset=".69" stop-color="#952918"/><stop offset=".82" stop-color="#ce3e21"/><stop offset="1" stop-color="#ff9275"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".88" y1="0" x2=".2" y2="1">
+      <stop stop-color="#ffdeca"/><stop offset=".34" stop-color="#ff9476"/><stop offset=".72" stop-color="#ff6644"/><stop offset="1" stop-color="#e84129"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".62" y1="0" x2=".4" y2="1">
+      <stop stop-color="#fff7df"/><stop offset=".55" stop-color="#ffb490"/><stop offset="1" stop-color="#ff7154"/>
+    </linearGradient>
+    <path id="pointer" d="M10 13 Q8 3 18 8 L168 96 Q178 103 166 106 L104 116 144 166 Q148 171 142 176 L124 190 Q119 194 114 188 L75 137 44 188 Q37 198 35 185Z"/>
+  </defs>
+  <g fill="url(#edge)" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round">
+    <use href="#pointer" transform="translate(-5.3999999999999995 9)"/>
+    <use href="#pointer" transform="translate(-4.8 8)"/>
+    <use href="#pointer" transform="translate(-4.2 7)"/>
+    <use href="#pointer" transform="translate(-3.5999999999999996 6)"/>
+    <use href="#pointer" transform="translate(-3 5)"/>
+    <use href="#pointer" transform="translate(-2.4 4)"/>
+    <use href="#pointer" transform="translate(-1.7999999999999998 3)"/>
+    <use href="#pointer" transform="translate(-1.2 2)"/>
+    <use href="#pointer" transform="translate(-0.6 1)"/>
+  </g>
+  <use href="#pointer" fill="url(#face)" stroke="url(#rim)" stroke-width="2.8"/>
+  <path d="M14 12 166 101 96 112Z" fill="#fff" opacity=".064"/>
+  <path d="M15 15 40 181 73 128Z" fill="#ffbf8d" opacity=".12"/>
+  <path d="M16 10 167 99M105 114 166 104" stroke="#fff4de" stroke-width="1.2" opacity=".78"/>
+</svg>
