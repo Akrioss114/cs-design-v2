@@ -13,7 +13,7 @@
   <script defer src="../vendor/ScrollTrigger.min.js"></script>
   <script defer src="../vendor/lenis.min.js"></script>
   <script defer src="../studio.js"></script>
-</head>
+<link rel="stylesheet" href="../scene.css"><link rel="preload" as="image" href="../media/design-cover.webp" fetchpriority="high"><link rel="preload" as="image" href="../media/cases/football-analytics-hero-product.webp"><script src="../menu-entry.js"></script></head>
 <body>
 <a class="skip" href="#main"><span data-ru="К содержанию">Skip to content</span></a>
 <header class="site-header">
@@ -46,18 +46,26 @@
       <a href="../case-sporttech-startup.html"><span data-ru="SportTech">SportTech</span></a>
       <a href="../case-cniime.html"><span data-ru="ЦНИИМЭ">CNIIME</span></a>
       <a href="../case-loyalty-guide.html"><span data-ru="Славянский">Slavyanskiy</span></a>
+      <a href="../case-law-firm.html"><span data-ru="Юридическая компания">Law Firm</span></a>
     </div>
   </div>
 </dialog>
 <main id="main">
-<section class="service-hero section">
-  <div class="service-heading">
-    <p class="page-label" data-load><span data-ru="Что мы делаем">What we do</span></p>
-    <h1 data-load><span data-ru="Проектируем то, чем пользуются.">We design what people use.</span></h1>
-    <p class="page-lead" data-load><span data-ru="CS. объединяет стратегию, дизайн и разработку, чтобы запускать сайты и цифровые продукты.">CS. brings strategy, brand and development together to launch websites and digital products.</span></p>
-    <a class="outline-link" href="#services" data-load><span data-ru="Смотреть услуги">Explore services</span></a>
+<section class="scene service-hero">
+  <div class="scene-photo design" aria-hidden="true">
+    <div class="device">
+      <img fetchpriority="high" src="../media/design-cover.webp" alt="">
+      <div class="display"><svg viewBox="70 22 311 175" preserveAspectRatio="none">
+        <image href="../media/cases/football-analytics-hero-product.webp" width="460" height="340" preserveAspectRatio="none"/>
+      </svg></div>
+    </div>
   </div>
-  <div class="service-art" data-load-media><picture><source media="(max-width:600px)" srcset="../media/hero-mobile.webp"><img width="1280" height="724" fetchpriority="high" src="../media/hero.webp" alt=""></picture></div>
+  <div class="scene-copy"><div class="service-heading">
+    <p class="page-label"><span data-ru="Что мы делаем">What we do</span></p>
+    <h1><span data-ru="Проектируем то, чем пользуются.">We design what people use.</span></h1>
+    <p class="page-lead"><span data-ru="CS. объединяет стратегию, дизайн и разработку, чтобы запускать сайты и цифровые продукты.">CS. brings strategy, brand and development together to launch websites and digital products.</span></p>
+    <a class="outline-link" href="#services"><span data-ru="Смотреть услуги">Explore services</span></a>
+  </div></div>
 </section>
 <section id="services" class="section service-scenarios">
   <div data-reveal><h2><span data-ru="С чем мы помогаем">Where we can help</span></h2><p class="page-lead"><span data-ru="Начинаем с решения, которое вам предстоит принять. От него зависит состав работ.">Start with the decision you’re facing. We’ll shape the work around it.</span></p></div>

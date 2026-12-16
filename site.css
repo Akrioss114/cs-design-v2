@@ -114,14 +114,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 .page-label { font-size: 15px; font-weight: 550; margin-bottom: clamp(26px,4vw,60px); }
 .page-lead { font-size: clamp(18px,1.65vw,28px); line-height: 1.4; letter-spacing: -.025em; max-width: 36ch; margin-top: 24px; text-wrap: pretty; }
-.service-hero {
-  display: grid; grid-template-columns: minmax(0,1.34fr) minmax(0,1fr);
-  gap: clamp(22px,5.5vw,110px); align-items: center;
-  min-height: calc(100svh - var(--header-height)); padding-block: clamp(37px,5vw,95px);
-}
 .service-heading .outline-link { margin-top: 24px; }
-.service-art { min-height: 0; aspect-ratio: .97; max-height: 74svh; overflow: hidden; background: #fc785a; }
-.service-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .service-scenarios { background: #fff; }
 .scenario-grid, .discipline-grid, .proof-grid {
   display: grid; gap: 26px; margin-top: clamp(36px,5vw,70px);
@@ -154,9 +147,9 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .menu-nav { grid-column: 1/-1; }
   .menu-nav a, .menu-nav a:last-child { font-size: clamp(30px,6vw,50px); }
   .menu-feature { aspect-ratio: 1.15; }
-  .service-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 36px; gap: 28px; }
+
   .service-hero h1, .page-intro h1 { font-size: clamp(54px,10vw,104px); }
-  .service-art { aspect-ratio: 2.4; max-height: none; }
+
 }
 @media (max-width: 520px) {
   .site-header .talk { font-size: 13px; padding: .45em .8em; }
@@ -172,3 +165,29 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .site-header .logo img { width: 34px; }
   .site-header .talk { font-size: 12px; padding-inline: .55em; }
 }
+
+/* Let the homepage image extend behind the floating navigation. */
+#main:has(> .hero, > .scene) {
+  --nav-space: calc(var(--header-height) + 2 * var(--nav-inset));
+  margin-top: calc(-1 * var(--nav-space));
+  position: relative;
+}
+.hero-inner {
+  min-height: 100svh;
+  padding-top: calc(var(--nav-space) + clamp(24px, 5svh, 72px));
+}
+.intro-pending .site-header, .intro-pending .hero { visibility: hidden; }
+.intro-words {
+  position: absolute;
+  inset: 0 0 auto;
+  overflow: hidden;
+  height: 100svh;
+  pointer-events: none;
+  font: 400 7.4vw/1 Georgia, serif;
+  letter-spacing: -.065em;
+}
+.intro-words span { position: absolute; white-space: nowrap; }
+.intro-words span:first-child { left: 2vw; top: 18%; }
+.intro-words span:nth-child(2) { left: 2vw; top: calc(18% + 7.4vw); }
+.intro-words span:last-child { left: 69vw; top: 30%; }
+.intro-words:lang(ru) { font-size: 6.2vw; }

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Law Firm — CS. Creative Studio</title>
+  <meta name="description" content="How CS. designed and built a law firm’s website. Explore the firm’s website on desktop and mobile.">
+  <link rel="icon" href="media/logo.svg">
+  <link rel="preload" href="media/law-firm/monitor.webp" as="image">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="law-firm.css">
+  <script src="menu-entry.js"></script>
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/lenis.min.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="law-firm.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-ru="К содержанию">Skip to content</a>
+<header class="site-header">
+  <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><span data-ru="Меню">Menu</span></button><noscript><a href="what-we-do/"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
+  <a class="logo" href="index.html" aria-label="CS. Creative Studio"><img src="media/logo.svg" alt="CS." width="56" height="28"></a>
+  <div class="tools"><button id="lang" type="button" aria-label="Переключить на русский">RU</button><a class="talk" href="#contact"><span data-ru="Связаться">Contact</span></a></div>
+</header>
+<dialog class="site-menu" id="site-menu" aria-labelledby="menu-title" data-lenis-prevent>
+  <div class="menu-bar">
+    <button class="menu-button" type="button" data-menu-close autofocus><span data-ru="Закрыть">Close</span><span class="menu-icon menu-icon--close" aria-hidden="true"></span></button>
+    <a class="logo" href="index.html" aria-label="CS. Creative Studio"><img src="media/logo.svg" alt="CS." width="56" height="28"></a>
+    <a class="menu-contact" href="#contact"><span data-ru="Связаться">Contact</span></a>
+  </div>
+  <div class="menu-body">
+    <nav class="menu-nav" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="visually-hidden"><span data-ru="Навигация">Navigation</span></h2>
+      <a href="index.html"><span data-ru="Главная">Home</span></a>
+      <a href="work/"><span data-ru="Работы">Work</span></a>
+      <a href="what-we-do/"><span data-ru="Что мы делаем">What we do</span></a>
+      <a href="about/"><span data-ru="О студии">About the studio</span></a>
+      <a href="#contact"><span data-ru="Связаться">Get in touch</span></a>
+    </nav>
+    <a class="menu-feature" href="case-football-analytics.html">
+      <img data-src="media/pitch.webp" alt="" width="758" height="424">
+      <span><span data-ru="Футбольная аналитика">Football analytics</span></span>
+    </a>
+    <div class="menu-cases">
+      <h2><span data-ru="Кейсы">Case studies</span></h2>
+      <a href="case-football-analytics.html"><span data-ru="Футбольная аналитика">Football analytics</span></a>
+      <a href="case-sporttech-startup.html"><span data-ru="SportTech">SportTech</span></a>
+      <a href="case-cniime.html"><span data-ru="ЦНИИМЭ">CNIIME</span></a>
+      <a href="case-loyalty-guide.html"><span data-ru="Славянский">Slavyanskiy</span></a>
+      <a href="case-law-firm.html" aria-current="page"><span data-ru="Юридическая компания">Law Firm</span></a>
+    </div>
+  </div>
+</dialog>
+<main id="main">
+  <section class="law-intro">
+    <div class="law-title">
+      <h1 data-ru="Юридическая компания">Law Firm</h1>
+      <dl>
+        <div><dt data-ru="Сайт">Website</dt><dd><a class="visit-site" href="https://medved-law.ru/" target="_blank" rel="noopener noreferrer" data-ru="Открыть сайт ↗">Visit website ↗</a></dd></div>
+        <div><dt data-ru="Тип проекта">Project type</dt><dd data-ru="Корпоративный сайт">Corporate website</dd></div>
+        <div><dt data-ru="Отрасль">Industry</dt><dd data-ru="Юридические услуги">Legal services</dd></div>
+        <div><dt data-ru="Что сделали">Deliverables</dt><dd data-ru="Структура, дизайн, разработка">Information architecture, design, development</dd></div>
+      </dl>
+    </div>
+    <div class="law-cover"><img src="media/law-firm/monitor.webp" width="2090" height="1176" alt="Law Firm" fetchpriority="high"></div>
+  </section>
+  <section class="law-lead">
+    <h2 data-ru="О проекте">Introduction</h2>
+    <p data-ru="Клиент знает, что заказчик задерживает оплату. Но к какой практике относится его вопрос? Мы разработали для юридической компании сайт, где услугу можно найти по описанию задачи или по отрасли.">A client knows an invoice is overdue. Which legal practice handles that? We built a website for a law firm that lets people start with what they know — the problem they face or the industry they work in.</p>
+  </section>
+  <section class="law-chapter">
+    <div class="law-heading">
+      <h2 data-ru="Навигация">Navigation</h2>
+      <p data-ru="Два пути к одному вопросу">Two ways into the same question</p>
+    </div>
+    <div class="law-split">
+      <p data-ru="Услугу можно найти по задаче или отрасли.">Find a service by legal need or industry.</p>
+      <div class="law-demo">
+        <div class="law-slides">
+          <img src="media/law-firm/home.webp" alt="Law Firm — Главная" draggable="false">
+          <img src="media/law-firm/navigation.webp" alt="Law Firm — Услуги" draggable="false" hidden>
+          <img src="media/law-firm/practice.webp" alt="Law Firm — Практики" draggable="false" hidden>
+          <img src="media/law-firm/industries.webp" alt="Law Firm — Индустрии" draggable="false" hidden>
+        </div>
+        <div class="law-controls" role="group" aria-label="Law Firm">
+          <button aria-pressed="true" data-ru="Главная">Home</button>
+          <button aria-pressed="false" data-ru="Меню">Menu</button>
+          <button aria-pressed="false" data-ru="Практики">Practices</button>
+          <button aria-pressed="false" data-ru="Индустрии">Industries</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="law-chapter">
+    <div class="law-heading">
+      <h2 data-ru="Визуальный язык">Visual language</h2>
+      <p data-ru="Фемида на первом экране. Дальше — место для чтения.">Lady Justice opens the site and gives way to the text.</p>
+    </div>
+    <div class="law-pair">
+      <div class="law-detail"><img src="media/law-firm/justice.webp" loading="lazy" alt="Law Firm — Фемида"></div>
+      <div class="law-note">
+        <p data-ru="Для обложки мы выбрали глубокий синий и крупный план скульптуры. На страницах услуг длинные пояснения набрали тёмным по тёплому светлому фону. Оранжевый выделяет основные действия и показывает, где находится читатель.">We paired a close crop of the sculpture with deep blue. Longer explanations sit on a warm, light background. Orange draws attention to key actions and marks the reader’s place in the navigation.</p>
+      </div>
+    </div>
+  </section>
+  <section class="law-chapter">
+    <div class="law-heading">
+      <h2 data-ru="Мобильный сайт">On mobile</h2>
+      <p data-ru="От знакомства с бюро до деталей конкретного спора">From the firm’s background to the specifics of a dispute</p>
+    </div>
+    <div class="law-phones">
+      <img src="media/law-firm/about.webp" width="780" height="1688" loading="lazy" alt="Law Firm — О бюро">
+      <img src="media/law-firm/mobile.webp" width="780" height="1688" loading="lazy" alt="Law Firm — Главная">
+      <img src="media/law-firm/disputes.webp" width="780" height="1688" loading="lazy" alt="Law Firm — Разрешение споров">
+    </div>
+  </section>
+  <section class="law-chapter">
+    <div class="law-heading">
+      <h2 data-ru="Запись на консультацию">Booking a consultation</h2>
+      <p data-ru="Сначала удобное время, затем контактные данные">Choose a time first, then share contact details</p>
+    </div>
+    <div class="law-split">
+      <p data-ru="Свободное время видно до заполнения формы.">Clients see available times before entering their details.</p>
+      <div class="law-booking"><img src="media/law-firm/booking.webp" width="2160" height="1200" loading="lazy" alt="Law Firm — Календарь"></div>
+    </div>
+  </section>
+  <a class="case-next" href="case-football-analytics.html">
+    <span data-ru="Следующий проект">Next case study</span>
+    <figure><img loading="lazy" src="media/pitch.webp" alt=""><figcaption data-ru="Футбольная аналитика">Football analytics</figcaption></figure>
+  </a>
+</main>
+<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект.">Let’s talk.</span></h2><div><a href="https://t.me/crazysteaks">Telegram</a><a href="mailto:email@gmail.com"><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567">+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer></body></html>

@@ -161,6 +161,32 @@ if (menu && menuButton && typeof menu.showModal === 'function') {
     closeMenu();
   });
   menu.querySelectorAll('a[href="#contact"]').forEach(link => link.addEventListener('click', resetMenu));
+
+  // Warm up the destination while the visitor is choosing a section.
+  const prefetched = new Set();
+  const media = new URL('media/', document.currentScript.src);
+  menuButton.addEventListener('click', () => {
+    if (navigator.connection?.saveData) return;
+    for (const plate of ['work-cover', 'design-cover', 'studio-cover']) {
+      const img = new Image();
+      img.fetchPriority = 'low';
+      img.src = new URL(plate + '.webp', media);
+    }
+  }, { once: true });
+  function preparePage(event) {
+    const link = event.target.closest('a[href]');
+    if (!link || link.hash || prefetched.has(link.href) || navigator.connection?.saveData) return;
+    prefetched.add(link.href);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.href = link.href;
+    document.head.append(hint);
+  }
+  menu.addEventListener('pointerover', preparePage);
+  menu.addEventListener('focusin', preparePage);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && menu.open) resetMenu();
+  });
 }
 
 const filters = [...document.querySelectorAll('[data-filter]')];
@@ -185,6 +211,62 @@ if (filters.length) {
   window.addEventListener('popstate', applyFilter);
 }
 
+function openHero() {
+  if (!document.body.classList.contains('intro-pending')) return;
+  document.body.classList.remove('intro-pending');
+  if (scrollY || location.hash || document.activeElement !== document.body) return;
+
+  const showWords = matchMedia('(min-width: 761px) and (orientation: landscape)').matches &&
+    performance.getEntriesByType('navigation')[0]?.type !== 'reload';
+  const words = document.createElement('div');
+  const events = new AbortController();
+  function finish() {
+    words.remove();
+    events.abort();
+  }
+  const intro = gsap.timeline({ onComplete: finish, onInterrupt: finish });
+  const expand = showWords ? .8 : 0;
+  const full = expand + 1.2;
+  if (showWords) {
+    words.className = 'intro-words';
+    words.setAttribute('aria-hidden', 'true');
+    const parts = lang === 'ru' ? ['Бренды и', 'продукты.'] : ['Brand &', 'product', 'design.'];
+    for (const part of parts) {
+      const span = document.createElement('span');
+      span.textContent = part;
+      words.append(span);
+    }
+    hero.before(words);
+    intro.from(words.children, {
+      x: i => i === 0 ? '7vw' : 0, y: i => i === 1 && parts.length === 3 ? '7vw' : '2vw',
+      opacity: 0, stagger: .06, duration: .55, ease: 'power3.out'
+    }, 0).to(words.children, {
+      x: i => i === parts.length - 1 ? '-10vw' : '10vw', y: '5vw', duration: .72, ease: 'power2.inOut'
+    }, .68);
+  }
+
+  // Reveal the real layout through a widening window so the type stays in place.
+  const slit = 'inset(10% 49.95% round 20px)';
+  const card = 'inset(10% 35% round 20px)';
+  if (showWords) {
+    intro.fromTo(hero, { clipPath: slit }, { clipPath: card, duration: .6, ease: 'power3.out' }, 0);
+  }
+  intro.fromTo(hero, { clipPath: showWords ? card : slit }, {
+    clipPath: 'inset(0% 0% round 0px)', duration: 1.2, ease: 'power2.inOut',
+    immediateRender: !showWords, clearProps: 'clipPath'
+  }, expand)
+    .from('.backdrops', { scale: 1.09, duration: full + .35, ease: 'power2.out', clearProps: 'transform' }, 0)
+    .from('.hero-copy', { opacity: 0, duration: .42, clearProps: 'opacity' }, showWords ? full - .36 : .12)
+    .from('.site-header, .hero-cta, .thumb', {
+      opacity: 0, y: 12, stagger: .045, duration: .45, ease: 'power3.out', clearProps: 'transform,opacity'
+    }, full - .05);
+  for (const event of ['focusin', 'pointerdown', 'scroll', 'pagehide']) {
+    window.addEventListener(event, () => intro.progress(1), { signal: events.signal });
+  }
+  return finish;
+}
+
+document.addEventListener('DOMContentLoaded', () => document.body.classList.remove('intro-pending'));
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
@@ -196,17 +278,12 @@ if (window.gsap && window.ScrollTrigger) {
       gsap.ticker.lagSmoothing(0);
     }
 
-    if (!location.hash) {
-      const intro = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } });
+    let finishIntro;
+    if (!location.hash && !document.documentElement.hasAttribute('data-menu-entry')) {
       if (hero) {
-        intro.from(titles, { yPercent: 98, stagger: .08, duration: .79 }, 0)
-          .from('.hero-copy p,.hero-cta,.strip', { y: 19, opacity: .45, stagger: .07, duration: .57 }, .17)
-          .from('.backdrops', { scale: 1.045, duration: 1.25 }, 0);
-      } else {
-        intro.from('[data-load]', { y: 26, opacity: .5, stagger: .075, duration: .7 }, 0);
-        if (document.querySelector('[data-load-media]')) {
-          intro.from('.service-art img', { scale: 1.13, xPercent: 2, duration: 1.13 }, 0);
-        }
+        finishIntro = openHero();
+      } else if (document.querySelector('.scene-copy')) {
+        gsap.from('.scene-copy', { opacity: 0, y: 24, delay: .42, duration: .74, ease: 'power3.out', clearProps: 'transform,opacity' });
       }
     }
 
@@ -225,6 +302,7 @@ if (window.gsap && window.ScrollTrigger) {
       });
     }
     return () => {
+      finishIntro?.();
       gsap.ticker.remove(tick);
       lenis?.destroy();
     };
