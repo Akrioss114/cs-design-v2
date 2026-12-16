@@ -152,14 +152,22 @@ html.lenis { scroll-behavior: auto; }
 .closing .case-next { margin-inline:calc(-1 * var(--edge)); }
 @media(prefers-reduced-motion:no-preference) {
   .case-next:hover figure { transform:rotate(-4deg) scale(1.06); }
-  @supports (animation-timeline:view()) {
-    .case-next > span { animation: next-slide linear both; animation-timeline:view(); }
-    @keyframes next-slide { from {translate:11%} to {translate:-11%} }
+  .case-next .next-track {
+    left:0; display:flex; width:max-content; animation:next-slide 14s linear infinite;
   }
+  .next-track > span {
+    display:flex; align-items:center; justify-content:space-around; min-width:100vw;
+  }
+  .next-track > span::after { content:""; width:.14em; height:.14em; border-radius:50%; background:currentColor; margin:0 .36em; }
+  @keyframes next-slide { to { transform:translateX(-50%); } }
 }
 @media(max-width:640px) {
   .case-next figure { width:52vw; }
-  .case-next > span { top:22px; font-size:9vw; letter-spacing:-.06em; animation:none; }
+  .case-next .next-track { font-size:16vw; letter-spacing:-.06em; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .case-next .next-track { top:1.5vw; font-size:6vw; letter-spacing:-.05em; }
+  .next-track [aria-hidden] { display:none; }
 }
 .case-next figcaption { color:inherit; }
-@media(min-width:641px) { .case-next > span:lang(ru) { font-size:11vw; } }
+@media(min-width:641px) and (prefers-reduced-motion:no-preference) { .case-next > span:lang(ru) { font-size:11vw; } }

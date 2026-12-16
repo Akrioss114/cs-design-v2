@@ -46,7 +46,7 @@
 }
 .law-note p { font-size: clamp(22px,2.15vw,56px); letter-spacing: -.043em; line-height: 1.16; }
 
-.law-phones { display: grid; grid-template-columns: repeat(3,1fr); width: 79%; margin-left: 17%; gap: 5%; align-items: start; padding-block: 4vw; }
+.law-phones { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 5%; align-items: start; padding-block: 4vw; }
 #main .law-phones img {
   border-radius: 3.4vw; border: clamp(4px,.65vw,14px) solid #151515;
   outline: 1px solid #525252;
@@ -55,7 +55,7 @@
 @media(max-width:960px) {
   .law-split { grid-template-columns: 1fr; gap: 18px; }
   .law-split p { max-width: 55ch; }
-  .law-heading,.law-phones { margin-left: 0; }
+  .law-heading { margin-left: 0; }
   .law-phones { width: 100%; gap: 3%; }
   .law-lead p { max-width: 100%; }
   .law-title dl { grid-template-columns: 1fr 1fr; }
@@ -103,3 +103,10 @@
 .visit-site { color: var(--ink); text-decoration: underline; text-underline-offset: .24em; }
 .visit-site:hover { color: #bb4228; }
 .law-split p { max-width: 62ch; font-size: clamp(18px, 1.6vw, 28px); letter-spacing: -.032em; }
+
+@media (min-width:961px) {
+  .law-split { grid-template-columns: minmax(0,3fr) minmax(0,1fr); }
+  .law-split > p { grid-column:2; grid-row:1; max-width:24ch; font-size:clamp(16px,1.3vw,24px); line-height:1.32; }
+  .law-split > div { grid-column:1; grid-row:1; }
+  .law-split:has(.law-demo) > p { margin-bottom:58px; }
+}
