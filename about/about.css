@@ -97,7 +97,14 @@ figcaption::after { content:"↗"; float:right; }
   @keyframes studio-title-in { from { opacity:0; transform:translateY(24%); } }
   @keyframes studio-story-in { from { opacity:0; } }
   .moving .front { height:100svh; }
-  @media(max-width:760px) { .moving .opening { height:140svh; } }
+  @media(max-width:760px) {
+    .moving .opening { height:140svh; }
+    html:not([data-menu-entry]) .type-row > span {
+      animation-name:studio-mobile-in;
+      animation-duration:.5s;
+    }
+    @keyframes studio-mobile-in { from { transform:translateY(20%); } }
+  }
 }
 @media(prefers-reduced-motion:reduce) { #main * { transition:none; } }
 
