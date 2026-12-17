@@ -20,9 +20,6 @@
 }
 .invitation p { font-size: min(var(--text-size), max(16px, 3svh)); line-height: 1.35; max-width: 20em; }
 .invitation p + p { margin-top: min(1em, 2.4svh); }
-.direct { text-decoration: underline; text-underline-offset: .22em; }
-.direct { text-decoration-color: var(--accent); text-decoration-thickness: .09em; }
-.direct:hover { text-decoration-color: currentColor; }
 #contact {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -143,7 +140,6 @@
   .invitation h1 { font-size: 28px; margin-bottom: 6px; }
   .invitation { font-size: 13px; line-height: 1.2; }
   .invitation p { display: inline; font-size: inherit; }
-  .direct { white-space: nowrap; }
   #contact { row-gap: 5px; }
   #contact :is(input, textarea, select) { min-height: 30px; padding-block: .18em; }
   #contact textarea { height: 34px; }
