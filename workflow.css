@@ -1,0 +1,104 @@
+/* Home page process section, Figma 0:297. */
+.workflow {
+  --signal: #ff7658;
+  --step-gap: clamp(20px, 2.78vw, 40px);
+  background: #000;
+  color: var(--paper);
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(44px, 4.17vw, 72px) var(--pad);
+  margin-bottom: clamp(66px, 7.6vw, 140px);
+  text-align: center;
+}
+.workflow-inner { position: relative; max-width: 1200px; margin-inline: auto; }
+.workflow-halo {
+  position: absolute;
+  top: -959px;
+  left: -973px;
+  pointer-events: none;
+  z-index: -1;
+}
+.workflow-intro { padding: 30px 0; }
+.workflow-intro h2 { font-size: clamp(44px, 3.62vw, 52px); line-height: 1.02; }
+.workflow-intro h2 span:last-child { color: var(--signal); }
+.workflow-intro p {
+  max-width: 948px;
+  margin: 30px auto 0;
+  font-size: clamp(17px, 1.45vw, 18px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.workflow-list {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--step-gap);
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+}
+.workflow-list li { position: relative; }
+.workflow-number {
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  color: #c0391e;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.workflow-list h3 { margin: 14px 0; font-size: 18px; line-height: 1.2; }
+.workflow-list p { font-size: var(--caption-size); line-height: 1.32; text-wrap: balance; }
+.workflow-dots {
+  position: absolute;
+  top: 14px;
+  left: calc(100% + var(--step-gap) / 2 - 70px);
+  pointer-events: none;
+}
+@media (max-width: 1000px) {
+  .workflow-dots { transform: scale(.74); }
+}
+@media (max-width: 820px) {
+  .workflow { padding-block: 56px; }
+  .workflow-inner { max-width: 540px; }
+  .workflow-intro { padding: 0; }
+  .workflow-intro p { margin-top: 18px; }
+  .workflow-list { grid-template-columns: minmax(0,1fr); gap: 32px; text-align: left; }
+  .workflow-list li { padding-left: 58px; min-height: 96px; }
+  .workflow-number { position: absolute; left: 0; top: 0; }
+  .workflow-list h3 { margin: 0 0 8px; font-size: 20px; }
+  .workflow-list p { font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+  .workflow-dots { top: calc(50% + 30px); left: -50px; transform: rotate(90deg) scale(.50); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-list li:nth-child(2) { --delay: .34s; }
+  .workflow-list li:nth-child(3) { --delay: .68s; }
+  .workflow-list li:nth-child(4) { --delay: 1.02s; }
+  .workflow-intro.entered, .workflow-list .entered > :is(h3,p) {
+    animation: workflow-in .58s var(--ease-out) var(--delay,0s) backwards;
+  }
+  .workflow-list .entered .workflow-number {
+    animation: workflow-step .54s var(--ease-out) var(--delay,0s) backwards;
+  }
+  .workflow-list .entered .workflow-dots {
+    animation: workflow-trace .32s steps(5,end) calc(var(--delay,0s) + .14s) backwards;
+  }
+  @media (max-width:820px) {
+    .workflow-list li:nth-child(n) { --delay: 0s; }
+  }
+}
+@keyframes workflow-in { from { opacity:0; transform:translateY(16px); } }
+@keyframes workflow-step {
+  from { opacity:0; transform:scale(.55); }
+  65% { transform:scale(1.1); }
+  to { opacity:1; transform:scale(1); }
+}
+@keyframes workflow-trace {
+  from { clip-path:inset(0 100% 0 0); }
+  to { clip-path:inset(0); }
+}
