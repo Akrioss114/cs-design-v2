@@ -1,10 +1,4 @@
-@font-face {
-  font-family: Cormorant;
-  src: url("../media/law-firm/cormorant.woff2") format("woff2");
-  font-weight: 300 700;
-  font-display: swap;
-}
-:root { --serif: Cormorant, "Times New Roman", serif; --night: #10100f; }
+:root { --serif: Inter, "Helvetica Neue", Arial, sans-serif; --night: #10100f; }
 #main {
   background: var(--night); color: var(--paper); overflow: clip;
   margin-top: calc(-1 * (var(--header-height) + 2 * var(--nav-inset)));
