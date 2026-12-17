@@ -1,0 +1,69 @@
+/* Shared by the studio, portfolio, case studies and privacy policy.
+   Inter 4.0, optical size 14, Latin and Cyrillic. License: vendor/inter/OFL.txt. */
+@font-face {
+  font-family: Inter;
+  src: url("vendor/inter/inter-v4.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+  --text-size: clamp(17px, 1.45vw, 23px);
+  --card-size: clamp(20px, 2.1vw, 42px);
+  --label-size: 15px;
+  --caption-size: 14px;
+}
+
+/* Layout styles set display sizes to fit their columns and animated scenes. */
+h1, .intro-words {
+  font-weight: 530;
+  letter-spacing: -.078em;
+}
+h2, .case-next > span, .next strong, .waypoint b, .intro p,
+.law-heading p, .law-lead p, .story-type {
+  font-weight: 510;
+  letter-spacing: -.073em;
+}
+h3, .gallery h2, .privacy__content h2, .menu-nav a, .menu-feature > span,
+.film-year, .law-note p, summary {
+  font-weight: 520;
+  letter-spacing: -.055em;
+  line-height: 1.1;
+}
+.caption h3, .proof-grid h3, .scenario-grid h3, .discipline-grid h3, .gallery h2 {
+  font-size: var(--card-size);
+}
+p, .discipline-grid li, .privacy__content li, .byline, .law-title dl, .end a {
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+.hero-copy p, .page-lead, .scene .page-lead, .scene .dek, .chapter p,
+.scenario-grid p, .proof-grid p, .discipline-grid li, .bio p, .detail, .byline,
+.law-split > p, .privacy__lead, .privacy__content p, .privacy__content li {
+  font-size: var(--text-size);
+  line-height: 1.4;
+}
+
+/* Section labels, controls and captions. */
+.intro h2, .details h3, .law-lead h2, .law-chapter h2, .page-label,
+.tags > *, .chapter h2, .next small, .menu-cases h2, .work-link,
+.languages, .menu-contact, .menu-button, .tools button, .tools a, .hero-cta,
+.outline-link, .filters button, .menu-cases a, .read-on, .law-controls {
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.law-lead h2, .law-chapter h2, .page-label, .chapter h2, .intro h2, .details h3, .menu-cases h2,
+.work-link, .outline-link, .filters button, .read-on, .law-controls {
+  font-size: var(--label-size);
+  line-height: 1.35;
+}
+figcaption, .case-next figcaption, .caption > span, .footer-links,
+.footer__bottom, .legal, .privacy__updated {
+  font-size: var(--caption-size);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}

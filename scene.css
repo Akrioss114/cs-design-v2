@@ -21,7 +21,7 @@
 .scene-copy { max-width: 100%; }
 .scene h1 {
   max-width: 12ch; font-size: clamp(3.5rem, min(7.1vw, 13svh), 9rem);
-  line-height: .96; letter-spacing: -.066em; text-wrap: balance;
+  line-height: .96; text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .scene .page-label { margin-bottom: 24px; }
@@ -148,7 +148,7 @@ html.lenis { scroll-behavior: auto; }
 #main .case-next { margin-top:12vw; }
 .case-next > span {
   position:absolute; z-index:-1; font-size:14vw; line-height:1;
-  letter-spacing:-.086em; white-space:nowrap;
+  white-space:nowrap;
 }
 .case-next figure { width:min(34vw,680px); margin:0; transition:transform .6s cubic-bezier(.21,.68,.27,1); }
 .case-next img { width:100%; aspect-ratio:1.25; object-fit:cover; }
@@ -168,10 +168,10 @@ html.lenis { scroll-behavior: auto; }
 }
 @media(max-width:640px) {
   .case-next figure { width:52vw; }
-  .case-next .next-track { font-size:16vw; letter-spacing:-.06em; }
+  .case-next .next-track { font-size:16vw; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .case-next .next-track { top:1.5vw; font-size:6vw; letter-spacing:-.05em; }
+  .case-next .next-track { top:1.5vw; font-size:6vw; }
   .next-track [aria-hidden] { display:none; }
 }
 .case-next figcaption { color:inherit; }

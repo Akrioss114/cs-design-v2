@@ -4,24 +4,24 @@
 .law-intro { overflow: hidden; background: var(--paper); }
 .law-title { padding: max(124px, 10vw) var(--gutter) 26px; }
 .law-title h1 {
-  font-size: 10vw; font-weight: 530; line-height: .98;
-  letter-spacing: -.07em; margin-left: -.035em;
+  font-size: 10vw; line-height: .98;
+  margin-left: -.035em;
 }
 .law-title dl {
   margin: clamp(52px, 6vw, 150px) 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr 1.6fr;
-  gap: 16px; font-size: clamp(14px, 1.1vw, 20px); line-height: 1.25; letter-spacing: -.025em;
+  gap: 16px; font-size: clamp(14px, 1.1vw, 20px); line-height: 1.25;
 }
 .law-title dd { margin: .24em 0 0; color: #514f49; }
 .law-cover, .law-booking, .law-detail { overflow: hidden; }
 .law-cover { position: relative; aspect-ratio: 1672/941; }
 .law-lead { padding: clamp(88px,12vw,260px) var(--gutter) 0; }
 #main h2 {
-  font-size: clamp(16px, 1.45vw, 28px); font-weight: 500; letter-spacing: -.036em; margin-bottom: 2.6vw;
+  margin-bottom: 2.6vw;
 }
-.law-lead p { max-width: 84%; font-size: clamp(34px, 4vw, 100px); line-height: 1.17; letter-spacing: -.057em; text-wrap: pretty; }
+.law-lead p { max-width: 84%; font-size: clamp(34px, 4vw, 100px); line-height: 1.17; text-wrap: pretty; }
 .law-chapter { margin-top: clamp(90px, 13vw, 300px); padding-inline: var(--gutter); }
 .law-heading { margin-left: 17%; margin-bottom: clamp(22px,3vw,64px); }
-.law-heading p { font-size: clamp(32px, 3.25vw, 76px); max-width: 23ch; line-height: 1.09; letter-spacing: -.05em; text-wrap: balance; }
+.law-heading p { font-size: clamp(32px, 3.25vw, 76px); max-width: 23ch; line-height: 1.09; text-wrap: balance; }
 .law-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
@@ -29,7 +29,7 @@
   align-items: center;
 }
 .law-split > p { margin: 0; }
-.law-split p,.law-note { font-size: clamp(16px,1.14vw,24px); line-height: 1.45; letter-spacing: -.018em; text-wrap: pretty; }
+.law-split p,.law-note { font-size: clamp(16px,1.14vw,24px); line-height: 1.45; text-wrap: pretty; }
 .law-slides { position: relative; aspect-ratio: 1.8; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
 .law-slides:active { cursor: grabbing; }
 .law-slides img { position: absolute; inset: 0; }
@@ -44,7 +44,7 @@
   background: #1c1d1a; color: var(--paper); display: flex; flex-direction: column; justify-content: space-between;
   padding: clamp(24px,4vw,105px);
 }
-.law-note p { font-size: clamp(22px,2.15vw,56px); letter-spacing: -.043em; line-height: 1.16; }
+.law-note p { font-size: clamp(22px,2.15vw,56px); line-height: 1.16; }
 
 .law-phones { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 5%; align-items: start; padding-block: 4vw; }
 #main .law-phones img {
@@ -89,7 +89,7 @@
 @keyframes law-title { from {transform: translateY(calc(-1 * var(--title-height, 32vw)))} to {transform: none} }
 @keyframes law-backdrop { 0%,70% {background: #f7f6f2} 100% {background:var(--paper)} }
 @keyframes law-bar { from { opacity: 0; } }
-.law-title h1:lang(ru) { font-size: 8.3vw; letter-spacing: -.06em; }
+.law-title h1:lang(ru) { font-size: 8.3vw; }
 .law-title:lang(ru) { padding-top: max(130px, 12vw); }
 .law-title:lang(ru) dl { margin-top: max(58px, 8vw); }
 .law-note { justify-content: center; }
@@ -102,7 +102,7 @@
 
 .visit-site { color: var(--ink); text-decoration: underline; text-underline-offset: .24em; }
 .visit-site:hover { color: #bb4228; }
-.law-split p { max-width: 62ch; font-size: clamp(18px, 1.6vw, 28px); letter-spacing: -.032em; }
+.law-split p { max-width: 62ch; font-size: clamp(18px, 1.6vw, 28px); }
 
 @media (min-width:961px) {
   .law-split { grid-template-columns: minmax(0,3fr) minmax(0,1fr); }
