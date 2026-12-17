@@ -10,7 +10,7 @@
   margin-bottom: clamp(66px, 7.6vw, 140px);
   text-align: center;
 }
-.workflow-inner { position: relative; max-width: 1200px; margin-inline: auto; }
+.workflow-inner { position: relative; max-width: 1680px; margin-inline: auto; }
 .workflow-halo {
   position: absolute;
   top: -959px;
@@ -19,19 +19,17 @@
   z-index: -1;
 }
 .workflow-intro { padding: 30px 0; }
-.workflow-intro h2 { font-size: clamp(44px, 3.62vw, 52px); line-height: 1.02; }
+.workflow p { font-size: var(--text-size); line-height: 1.4; }
 .workflow-intro h2 span:last-child { color: var(--signal); }
 .workflow-intro p {
   max-width: 948px;
   margin: 30px auto 0;
-  font-size: clamp(17px, 1.45vw, 18px);
-  line-height: 1.35;
   text-wrap: balance;
 }
 .workflow-list {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: var(--step-gap);
+  column-gap: var(--step-gap);
   list-style: none;
   padding: 0;
   margin: 40px 0 0;
@@ -52,8 +50,18 @@
   line-height: 1;
   letter-spacing: -.055em;
 }
-.workflow-list h3 { margin: 14px 0; font-size: 18px; line-height: 1.2; }
-.workflow-list p { font-size: var(--caption-size); line-height: 1.32; text-wrap: balance; }
+.workflow-list h3 { font-size: var(--card-size); margin: 20px 0 14px; align-self: center; }
+.workflow-list p { text-wrap: balance; }
+@media (min-width: 821px) {
+  /* Keep description baselines aligned when a stage name wraps. */
+  @supports (grid-template-rows: subgrid) {
+    .workflow-list li {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+  }
+}
 .workflow-dots {
   position: absolute;
   top: 14px;
@@ -71,8 +79,8 @@
   .workflow-list { grid-template-columns: minmax(0,1fr); gap: 32px; text-align: left; }
   .workflow-list li { padding-left: 58px; min-height: 96px; }
   .workflow-number { position: absolute; left: 0; top: 0; }
-  .workflow-list h3 { margin: 0 0 8px; font-size: 20px; }
-  .workflow-list p { font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+  .workflow-list h3 { margin: 0 0 8px; }
+  .workflow-list p { text-wrap: pretty; }
   .workflow-dots { top: calc(50% + 30px); left: -50px; transform: rotate(90deg) scale(.50); }
 }
 @media (prefers-reduced-motion: no-preference) {
