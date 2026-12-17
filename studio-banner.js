@@ -12,7 +12,7 @@
   const fragment = `#version 300 es
     precision highp float;
     uniform vec2 resolution, pointer;
-    uniform vec3 wave;
+    uniform vec3 wave, ink, orange;
     uniform float time, hover, count;
     out vec4 color;
     float hash(vec2 p) {
@@ -36,13 +36,11 @@
       float d = length((uv-wave.xy)*vec2(aspect,1));
       float ring = exp(-pow(abs(d-wave.z)*6.,2.))*max(0.,1.-wave.z);
       float ramp = pow(edge,exp(tilt+ring));
-      vec3 base = mix(vec3(.105,.078,.09),vec3(1.,.31,.17),smoothstep(.02,.82,spot));
-      base += vec3(.12,.51,.35)*spot*spot;
-      vec3 lit = base*(1.-.76*ramp) + vec3(.12,.075,.06)*ring;
       float sheen = exp(-pow(abs(edge-.03)*19.,2.));
-      lit += vec3(1.,.78,.64)*sheen*(.035+.34*spot);
-      lit += (hash(gl_FragCoord.xy)-.5)*.045;
-      color = vec4(lit,1.);
+      float light = smoothstep(.02,.8,spot)*(1.-.91*ramp);
+      light += .2*ring + sheen*(.035+.34*spot);
+      light += (hash(gl_FragCoord.xy)-.5)*.035;
+      color = vec4(mix(ink,orange,clamp(light,0.,1.)),1.);
     }`;
   let draw, visible = false, frame = 0, last = 0;
   function init() {
@@ -63,6 +61,11 @@
     }
     gl.useProgram(program);
     const at = key => gl.getUniformLocation(program,key);
+    // Use the same two sRGB endpoints as the static background and type.
+    const style = getComputedStyle(banner);
+    for (const [key, value] of [['ink',style.backgroundColor], ['orange',style.color]]) {
+      gl.uniform3fv(at(key), value.match(/\d+/g).slice(0,3).map(n => Number(n)/255));
+    }
     const size = at('resolution'), light = at('pointer'), clock = at('time');
     const hover = at('hover'), wave = at('wave'), count = at('count');
     let strength = 0;

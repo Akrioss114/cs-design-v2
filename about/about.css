@@ -111,7 +111,12 @@ figcaption::after {
 }
 .rail-nav { display:flex; align-items:center; gap:12px; margin:32px 0 0; }
 .rail-nav a { margin-right:auto; font-size:clamp(17px,1.4vw,25px); }
-.rail-nav button { width:46px; height:46px; border:1px solid #ffffff76; border-radius:50%; font-size:22px; }
+.rail-nav button { min-height:44px; padding:0 1em; border:1px solid #ffffff76; border-radius:3em; font-size:var(--label-size); font-weight:550; }
+@media(max-width:395px) {
+  .rail-nav { gap:8px; flex-wrap:wrap; }
+  .rail-nav a { font-size:15px; }
+  .rail-nav button { font-size:14px; padding:0 .8em; }
+}
 .rail-nav button:disabled { opacity:.35; cursor:default; }
 .rail-nav button:hover:enabled { color:var(--night); background:var(--paper); }
 .projects-row { user-select:none; scrollbar-width:none; }
