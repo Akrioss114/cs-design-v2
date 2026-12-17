@@ -16,10 +16,11 @@ window.addEventListener('pageswap', event => {
   const destination = new URL(event.activation.entry.url);
   const plain = event.activation.navigationType === 'traverse' ||
     destination.hash || destination.pathname.includes('/privacy-policy');
+  const fromMenu = Boolean(document.querySelector('.site-menu[open]'));
   let sameCover = false;
   if (plain) {
     pageRoot.dataset.pageWipe = '';
-  } else if (!document.querySelector('.site-menu[open]')) {
+  } else if (!fromMenu) {
     pageRoot.dataset.leaving = '';
     const picture = sourceLink?.querySelector('.frame, figure img') ||
       (sourceLink?.matches('.hero-cta') && document.querySelector('.backdrops'));
@@ -30,14 +31,14 @@ window.addEventListener('pageswap', event => {
   }
 
   // The destination must not play its direct-load intro a second time.
-  try { sessionStorage.setItem('cs-arrival', JSON.stringify({time: Date.now(), sameCover})); } catch {}
+  try { sessionStorage.setItem('cs-arrival', JSON.stringify({time: Date.now(), sameCover, fromMenu})); } catch {}
 });
 
 try {
   const arrival = JSON.parse(sessionStorage.getItem('cs-arrival'));
   sessionStorage.removeItem('cs-arrival');
   if (arrival && Date.now() - arrival.time < 8000) {
-    pageRoot.setAttribute('data-menu-entry', '');
+    pageRoot.setAttribute('data-menu-entry', arrival.fromMenu ? 'menu' : 'link');
     pageRoot.toggleAttribute('data-same-cover', arrival.sameCover);
   }
 } catch {}
