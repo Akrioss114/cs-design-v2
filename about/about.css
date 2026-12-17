@@ -72,8 +72,7 @@ figcaption::after {
   .detail { margin-top:28px; }
   .people article,.people article + article { display:block; }
   .people article + article { margin-top:72px; }
-  .portrait { width:82%; }
-  #danil .portrait { margin-left:auto; }
+  .portrait { width:82%; margin-inline:auto; }
   .bio { margin-top:28px; }
   .bio h3 { max-width:none; }
   .bio .role { margin:.75em 0 1.25em; }
