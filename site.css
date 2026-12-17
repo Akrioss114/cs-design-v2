@@ -90,6 +90,20 @@ html:has(.site-menu[open]) { overflow: hidden; }
   position: absolute; right: 0; bottom: 0; left: 0; padding: 40px 18px 16px;
   background: linear-gradient(transparent, #031019d9); font-size: clamp(16px,1.7vw,26px);
 }
+/* Preview the studio envelope when a visitor chooses Get in touch. */
+:root {
+  --envelope: #ff7658 url("media/contact-envelope.svg") center / cover no-repeat;
+}
+.menu-feature.envelope, .menu-feature::after { background: var(--envelope); }
+.menu-feature::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none; opacity: 0;
+  transition: opacity .18s ease-out;
+}
+.site-menu:has(:is(.menu-contact, .menu-nav a[href$="contact/"]):is(:hover, :focus-visible, :active)) .menu-feature::after {
+  opacity: 1;
+}
 .menu-feature:hover img { transform: scale(1.045); }
 
 .outline-link {

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f05c36"/><stop offset=".47" stop-color="#d53c1e"/><stop offset="1" stop-color="#ff8b64"/>
+    </linearGradient>
+    <linearGradient id="pocket" x2=".2" y2="1">
+      <stop stop-color="#bb3419"/><stop offset=".55" stop-color="#ff6942"/><stop offset="1" stop-color="#ff9674"/>
+    </linearGradient>
+    <linearGradient id="flap" x1=".38" x2=".6" y2="1">
+      <stop stop-color="#ffb092"/><stop offset=".53" stop-color="#ff7658"/><stop offset="1" stop-color="#ff6039"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <path id="fold" d="M-10 -12H1210V135L640 562Q600 592 560 562L-10 135Z"/>
+  </defs>
+  <path fill="url(#paper)" d="M0 0H1200V900H0Z"/>
+  <path d="M-10 795L600 328L1210 795" stroke="#7c180d" stroke-width="17" filter="url(#shadow)" opacity=".38"/>
+  <path d="M-10 790L600 323L1210 790V910H-10Z" fill="url(#pocket)" stroke="#ff987b" stroke-width="2"/>
+  <use href="#fold" transform="translate(0 22)" fill="#691708" filter="url(#shadow)" opacity=".55"/>
+  <use href="#fold" fill="url(#flap)" stroke="#ffb89c" stroke-width="3"/>
+  <g transform="translate(503 309) scale(3)" fill="#201c1b">
+    <path d="M4.6237 32.6707V28.0978H0V4.6237H4.6237V0H18.9521V4.6237H23.6266V13.2614H18.444V5.13179H5.13179V27.5897H18.444V19.3586H23.6266V28.0978H18.9521V32.6707H4.6237Z"/>
+    <path d="M34.3951 32.6707V28.0978H29.7714V22.966H34.9032V27.5897H48.2154V18.8504H34.3951V14.2776H29.7714V4.6237H34.3951V0H48.7235V4.6237H53.398V9.70468H48.2154V5.13179H34.9032V13.8203H48.7235V18.3423H53.398V28.0978H48.7235V32.6707H34.3951Z"/>
+    <path d="M59.5428 32.061V26.9292H64.6746V32.061H59.5428Z"/>
+  </g>
+</svg>

@@ -8,7 +8,7 @@
   <link rel="icon" href="../media/logo.svg">
   <link rel="stylesheet" href="../vendor/lenis.css">
   <link rel="stylesheet" href="../studio.css?v=inter4">
-  <link rel="stylesheet" href="../site.css?v=layout6">
+  <link rel="stylesheet" href="../site.css?v=mail1">
   <script defer src="../vendor/gsap.min.js"></script>
   <script defer src="../vendor/ScrollTrigger.min.js"></script>
   <script defer src="../vendor/lenis.min.js"></script>
@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="../scene.css?v=inter4"><script src="../menu-entry.js?v=contact1"></script><link rel="preload" href="../vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../typography.css?v=layout5">
 <script defer src="../line-breaks.js"></script>
-<link rel="stylesheet" href="contact.css?v=2">
-<script src="contact.js?v=1"></script>
+<link rel="stylesheet" href="contact.css?v=3">
+<script src="contact.js?v=2"></script>
 <link rel="expect" href="#contact-end" blocking="render">
 </head>
 <body>
@@ -43,10 +43,7 @@
       <a href="../about/"><span data-ru="О студии">About the studio</span></a>
       <a href="#contact" aria-current="page"><span data-ru="Связаться">Get in touch</span></a>
     </nav>
-    <a class="menu-feature" href="../case-football-analytics.html">
-      <img data-src="../media/pitch.webp" alt="" width="758" height="424">
-      <span><span data-ru="Футбольная аналитика">Football analytics</span></span>
-    </a>
+    <a class="menu-feature envelope" href="#contact"><span class="visually-hidden" data-ru="Обсудить проект">Discuss a project</span></a>
     <div class="menu-cases">
       <h2><span data-ru="Кейсы">Case studies</span></h2>
       <a href="../case-football-analytics.html"><span data-ru="Футбольная аналитика">Football analytics</span></a>
@@ -59,18 +56,16 @@
 </dialog>
 <main id="main" class="inquiry">
   <div class="invitation">
-    <h1><span data-ru="Привет">Say hello</span><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="12">
-      <path d="M50 2v96M2 50h96M16 16l68 68M16 84l68-68"/>
-    </svg></h1>
-    <p data-ru="С чего начать?">Where to start?</p>
-    <p data-ru="Расскажите, что хотите запустить, для кого и в какие сроки. Если пока есть только идея, обсудим её вместе.">Tell us what you’re building, who it’s for and when you’d like to launch. If it’s still an idea, let’s talk it through.</p>
-    <p><a class="direct" href="https://t.me/olenev_dl" target="_blank" rel="noopener noreferrer" data-ru="Написать Данилу в Telegram">Message Danil on Telegram</a></p>
+    <h1 data-ru="Обсудим проект">Let’s talk</h1>
+    <p data-ru="Расскажите о вашей задаче. Что вы хотите изменить в бренде, на сайте или в приложении?">Tell us about your project. What would you like to change about your brand, website or app?</p>
+    <p data-ru="Мы предложим, с чего начать, и оценим сроки и стоимость работы.">We’ll suggest a starting point and estimate the timeline and cost.</p>
+    <p><a class="direct" href="https://t.me/olenev_dl" target="_blank" rel="noopener noreferrer" data-ru="Написать нам">Message us</a></p>
   </div>
   <form id="contact" hidden>
-    <label><span data-ru="Имя">Name</span> *
+    <label><span data-ru="Имя">Name</span>
       <input name="person" autocomplete="name" required maxlength="100" pattern=".*\S.*" placeholder="Your name" data-placeholder="Как вас зовут?">
     </label>
-    <label><span data-ru="Электронная почта">Email</span> *
+    <label><span data-ru="Электронная почта">Email</span>
       <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@company.com">
     </label>
     <label><span data-ru="Как вы о нас узнали?">How did you hear about us?</span>
@@ -85,15 +80,11 @@
         <option value="live" data-ru="Развиваем продукт">Already launched</option>
       </select>
     </label>
-    <label class="message-field"><span data-ru="О проекте">Message</span> *
+    <label class="message-field"><span data-ru="О проекте">Message</span>
       <textarea name="project" required rows="5" maxlength="1800" data-lenis-prevent placeholder="Tell us about your project" data-placeholder="Расскажите о вашей задаче"></textarea>
     </label>
     <div class="form-actions">
-      <p id="note" data-ru="В Telegram откроется черновик. Проверьте его и отправьте Данилу.">This opens a draft in Telegram. Review it and press send to reach Danil.</p>
-      <button type="submit" aria-describedby="note" data-ru="Открыть Telegram">Open Telegram</button>
-      <button class="copy-draft" type="button" data-ru="Скопировать текст">Copy message</button>
-      <span role="status"></span>
-      <textarea class="manual-copy" rows="5" readonly hidden aria-labelledby="note"></textarea>
+      <button type="submit" disabled data-ru="Отправить">Send</button>
     </div>
   </form>
 </main>
