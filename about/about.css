@@ -1,4 +1,7 @@
 :root { --serif: Inter, "Helvetica Neue", Arial, sans-serif; --night: #10100f; }
+.masthead h1, .masthead h1 .type-row, .masthead h1 .type-row > span {
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif !important;
+}
 #main {
   background: var(--night); color: var(--paper); overflow: clip;
   margin-top: calc(-1 * (var(--header-height) + 2 * var(--nav-inset)));
