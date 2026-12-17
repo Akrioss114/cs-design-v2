@@ -138,7 +138,7 @@ function openHero() {
   if (showWords) {
     words.className = 'intro-words';
     words.setAttribute('aria-hidden', 'true');
-    const parts = lang === 'ru' ? ['Бренды и', 'продукты.'] : ['Brand &', 'product', 'design.'];
+    const parts = lang === 'ru' ? ['Бренды и', 'продукты'] : ['Brand &', 'product', 'design'];
     for (const part of parts) {
       const span = document.createElement('span');
       span.textContent = part;

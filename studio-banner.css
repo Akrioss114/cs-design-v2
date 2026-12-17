@@ -30,73 +30,43 @@
 }
 .studio-banner::after {
   content: "";
-  background: linear-gradient(90deg, var(--ink) 8%, #191917f7 35%, #191917dc 48%, transparent 74%);
+  background: linear-gradient(90deg, var(--ink) 8%, #191917f7 35%, #191917dc 57%, transparent 80%);
 }
-.studio-message { width: min(100%, 48vw); }
-.studio-message .studio-label {
-  display: flex;
-  align-items: center;
-  gap: .8em;
-  font-size: var(--label-size);
-  font-weight: 550;
-  letter-spacing: 0;
-}
-.studio-label::before { content: ""; width: 2em; height: 2px; background: currentColor; }
-#studio-heading {
-  margin: .42em 0 .32em;
-  font-size: clamp(42px, 5.05vw, 100px);
-  line-height: 1.02;
-}
-#studio-heading span { display:block; }
-.studio-description {
-  font-size: var(--text-size);
-  max-width: 21em;
-  line-height: 1.4;
-  text-wrap: balance;
-}
+/* Type comes from the same h2, page-label, page-lead and outline-link
+   rules as the rest of the site. Only layout and colour belong here. */
+.studio-message { min-width: 0; max-width: 100%; }
+.studio-message h2 { max-width: 8.65em; }
+.studio-message .page-lead { max-width: min(36ch, 100%); }
 .studio-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: clamp(26px, 2.6vw, 48px);
+  margin-top: clamp(24px, 2.6vw, 48px);
 }
-.studio-actions a {
-  display: inline-flex;
+.studio-actions .outline-link {
   justify-content: center;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 1.45em;
-  border: 1px solid var(--studio-orange);
-  border-radius: 3em;
+  border-color: var(--studio-orange);
   background: var(--ink);
   color: var(--studio-orange);
-  font-size: var(--label-size);
-  font-weight: 550;
-  transition: background-color .25s, color .25s;
 }
-.studio-actions a:first-child, .studio-actions a:last-child:hover {
+.studio-actions .outline-link:first-child, .studio-actions .outline-link:last-child:hover {
   background: var(--studio-orange);
   color: var(--ink);
 }
-.studio-actions a:first-child:hover { background: var(--ink); color: var(--studio-orange); }
-.studio-actions a:focus-visible { outline: 2px solid var(--studio-orange); outline-offset: 4px; }
+.studio-actions .outline-link:first-child:hover { background: var(--ink); color: var(--studio-orange); }
+.studio-actions .outline-link:focus-visible { outline: 2px solid var(--studio-orange); outline-offset: 4px; }
 @media (max-width: 850px) {
-  .studio-message { width:100%; }
-  .studio-banner::after { background:linear-gradient(90deg,var(--ink) 5%,#191917ed 58%,transparent 94%); }
-  #studio-heading { font-size:clamp(35px,5.4vw,46px); }
+  .studio-banner::after { background:linear-gradient(90deg,var(--ink) 5%,#191917ed 65%,transparent 96%); }
 }
 @media (max-width: 640px) {
   .studio-banner {
     padding: 38vw clamp(18px, 5vw, 32px) 30px;
     min-height:clamp(470px, 119vw, 620px);
   }
-  .studio-banner::after { background:linear-gradient(180deg,transparent 5%,#191917ec 34%,var(--ink) 63%); }
-  #studio-heading { font-size:clamp(27px, 8.9vw, 53px); margin:.55em 0 .45em; }
-  .studio-label, .studio-actions a { font-size:14px; }
-  .studio-description { font-size:16px; }
-  .studio-actions a { padding:0 1.2em; }
+  .studio-banner::after { background:linear-gradient(180deg,transparent 4%,#191917ef 23%,var(--ink) 59%); }
+  .studio-actions { gap: 8px; }
+  .studio-actions .outline-link { padding-inline: 1em; }
 }
-@media(max-width:355px) {
-  .studio-actions { gap:8px; }
-  .studio-actions a { font-size:13px; padding:0 1em; }
+@media (max-width: 360px) {
+  .studio-actions .outline-link { padding-inline: .8em; }
 }
