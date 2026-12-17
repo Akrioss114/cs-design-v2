@@ -51,7 +51,7 @@
   letter-spacing: -.055em;
 }
 .workflow-list h3 { font-size: var(--card-size); margin: 20px 0 14px; align-self: center; }
-.workflow-list p { text-wrap: balance; }
+.workflow-list p { font-size: clamp(15px, 1.2vw, 18px); text-wrap: balance; }
 @media (min-width: 821px) {
   /* Keep description baselines aligned when a stage name wraps. */
   @supports (grid-template-rows: subgrid) {
@@ -80,7 +80,7 @@
   .workflow-list li { padding-left: 58px; min-height: 96px; }
   .workflow-number { position: absolute; left: 0; top: 0; }
   .workflow-list h3 { margin: 0 0 8px; }
-  .workflow-list p { text-wrap: pretty; }
+  .workflow-list p { font-size: 16px; text-wrap: pretty; }
   .workflow-dots { top: calc(50% + 30px); left: -50px; transform: rotate(90deg) scale(.50); }
 }
 @media (prefers-reduced-motion: no-preference) {
