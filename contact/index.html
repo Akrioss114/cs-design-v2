@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../scene.css?v=inter4"><script src="../menu-entry.js?v=contact1"></script><link rel="preload" href="../vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../typography.css?v=layout5">
 <script defer src="../line-breaks.js"></script>
-<link rel="stylesheet" href="contact.css?v=4">
+<link rel="stylesheet" href="contact.css?v=5">
 <script src="contact.js?v=2"></script>
 <link rel="expect" href="#contact-end" blocking="render">
 </head>
@@ -67,18 +67,18 @@
       <input name="person" autocomplete="name" required maxlength="100" pattern=".*\S.*" placeholder="Your name" data-placeholder="Как вас зовут?">
     </label>
     <label><span data-ru="Электронная почта">Email</span>
-      <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@company.com">
+      <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@site.com">
     </label>
     <label><span data-ru="Как вы о нас узнали?">How did you hear about us?</span>
       <input name="source" maxlength="120" placeholder="Your answer" data-placeholder="Ваш ответ">
     </label>
     <label><span data-ru="На каком этапе проект?">What stage is your project at?</span>
       <select name="stage">
-        <option value="" data-ru="Выберите этап">Select a stage</option>
+        <option value="" data-ru="Выбрать этап">Select stage</option>
         <option value="idea" data-ru="Есть идея">Just an idea</option>
-        <option value="prototype" data-ru="Готов прототип">Working prototype</option>
-        <option value="launch" data-ru="Готовимся к запуску">Preparing to launch</option>
-        <option value="live" data-ru="Развиваем продукт">Already launched</option>
+        <option value="prototype" data-ru="Прототип">Prototype</option>
+        <option value="launch" data-ru="К запуску">Pre-launch</option>
+        <option value="live" data-ru="Развитие">Live product</option>
       </select>
     </label>
     <label class="message-field"><span data-ru="О проекте">Message</span>

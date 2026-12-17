@@ -1,36 +1,40 @@
 .contact-sheet {
   --accent: #ff7658;
-  display: flow-root;
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
   background: var(--paper);
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 .inquiry {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
   gap: 3vw;
-  min-height: calc(100svh - var(--header-height) - 2 * var(--nav-inset));
-  padding: clamp(84px, 9vw, 180px) var(--pad) clamp(72px, 8vw, 150px);
+  padding: clamp(12px, 3svh, 42px) var(--pad);
 }
 .invitation h1 {
-  font-size: clamp(62px, 7.8vw, 162px);
+  font-size: min(7.8vw, 13svh, 162px);
   line-height: .98;
-  margin: -.07em 0 .56em;
+  margin: -.07em 0 min(.5em, 4.8svh);
 }
-.invitation p { font-size: var(--text-size); line-height: 1.38; max-width: 20em; }
-.invitation p + p { margin-top: 1.1em; }
+.invitation p { font-size: min(var(--text-size), max(16px, 3svh)); line-height: 1.35; max-width: 20em; }
+.invitation p + p { margin-top: min(1em, 2.4svh); }
 .direct { text-decoration: underline; text-underline-offset: .22em; }
 .direct { text-decoration-color: var(--accent); text-decoration-thickness: .09em; }
 .direct:hover { text-decoration-color: currentColor; }
 #contact {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(44px, 4.65vw, 94px) 3vw;
+  gap: clamp(14px, 8svh - 28px, 74px) 3vw;
   align-content: start;
 }
 #contact label {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   min-width: 0;
-  font-size: clamp(15px, 1.12vw, 21px);
+  font-size: clamp(15px, min(1.12vw, 2.5svh), 21px);
   letter-spacing: -.025em;
   color: #54534f;
 }
@@ -40,7 +44,7 @@
   padding: .58em 0;
   min-height: 46px;
   font: inherit;
-  font-size: clamp(17px, 1.3vw, 24px);
+  font-size: clamp(17px, min(1.3vw, 3svh), 24px);
   letter-spacing: -.035em;
   line-height: 1.38;
   color: var(--ink);
@@ -49,7 +53,7 @@
   border-bottom: 1px solid #bcbab3;
   background: transparent;
 }
-#contact textarea { resize: vertical; }
+#contact textarea { height: clamp(62px, 18svh - 22px, 190px); resize: none; }
 #contact select { cursor: pointer; }
 #contact :is(input, textarea)::placeholder, #contact select:has(option[value=""]:checked) { color: #706e69; opacity: 1; }
 #contact option { color: var(--ink); }
@@ -76,7 +80,7 @@
 .contact-foot {
   display: flex; align-items: center; flex-wrap: wrap;
   gap: 8px 3vw;
-  margin-inline: var(--pad); padding: 20px 0 32px;
+  margin-inline: var(--pad); padding-block: clamp(6px, 2svh - 6px, 26px);
   border-top: 1px solid #bcbab3;
   font-size: var(--caption-size); background: transparent;
 }
@@ -84,24 +88,72 @@
 .contact-foot a:first-child { margin-right: auto; }
 .contact-foot a:hover { text-decoration: underline; text-underline-offset: .22em; }
 
-@media (min-width: 761px) and (max-width: 1120px) {
-  .inquiry { grid-template-columns: 40fr 60fr; }
-  .invitation h1 { font-size: 6.9vw; }
-  #contact label { display: flex; flex-wrap: wrap; align-content: space-between; column-gap: .15em; }
-  #contact label span { max-width: calc(100% - 1em); }
+@media (max-width: 1120px) {
+  .inquiry { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+  .invitation h1 { font-size: min(6.9vw, 13svh); }
 }
 @media (max-width: 760px) {
-  .inquiry { grid-template-columns: 100%; padding-block: 54px 60px; gap: 60px; }
-  .invitation h1 { font-size: min(16vw, 92px); margin-bottom: .58em; }
-  .invitation p { max-width: 29em; }
-  .invitation p + p { margin-top: .72em; }
-  #contact { gap: 32px 20px; }
-  .contact-foot { gap: 0 20px; }
-  .contact-foot a:first-child { width: 100%; margin-bottom: 14px; }
+  :root { --pad: clamp(14px, 5vw, 28px); }
+  .inquiry {
+    grid-template-columns: 100%;
+    gap: clamp(16px, 6svh - 20px, 44px);
+    padding-block: clamp(6px, 4svh - 20px, 30px);
+  }
+  .invitation h1 { font-size: min(11.6vw, 7svh, 68px); margin-bottom: .36em; }
+  .invitation p { font-size: clamp(14px, 2.25svh, 17px); max-width: 34em; line-height: 1.28; }
+  .invitation p + p { margin-top: clamp(6px, 2svh - 6px, 14px); }
+  #contact { gap: clamp(8px, 6svh - 28px, 34px) 4vw; }
+  #contact label { font-size: 14px; line-height: 1.18; }
+  #contact :is(input, textarea, select) { font-size: 16px; min-height: 44px; padding-block: .45em; }
+  #contact textarea { height: clamp(44px, 15svh - 44px, 134px); }
+  .form-actions button { width: 100%; min-height: 46px; padding-block: .8em; }
+  .contact-foot { justify-content: space-between; font-size: 13px; gap: 0 2vw; }
+  .contact-foot a:first-child { margin: 0; }
+  .contact-foot img { width: 40px; height: auto; }
 }
-@media (max-width: 560px) {
-  #contact { grid-template-columns: 100%; }
-  .form-actions button { width: 100%; }
+@media (max-width: 555px) {
+  .contact-foot { display: grid; grid-template-columns: auto auto auto auto; padding-block: 6px; }
+  .contact-foot a:first-child { grid-row: span 2; }
+  .contact-foot a:last-child { grid-column: 2 / -1; }
+  .contact-foot a { min-height: clamp(26px, 4svh, 42px); }
+}
+@media (max-height: 730px) {
+  :root { --header-height: 52px; --nav-inset: 7px; }
+  .form-actions button { min-height: 44px; padding-block: .7em; }
+  #contact :is(input, textarea, select) { min-height: 39px; padding-block: .36em; }
+}
+@media (max-width: 760px) and (max-height: 730px) {
+  #contact label { font-size: 13px; }
+  .invitation h1 { margin-bottom: .26em; }
+  .invitation p + p { margin-top: 6px; }
+  .contact-foot { padding-block: 3px; }
+}
+@media (max-width: 760px) and (max-height: 625px) {
+  :root { --nav-inset: 4px; --header-height: 48px; }
+  .inquiry { gap: 12px; padding-block: 4px; }
+  .invitation h1 { font-size: min(11.6vw, 6.3svh); }
+  .invitation p { font-size: 14px; line-height: 1.2; }
+  #contact :is(input, textarea, select) { min-height: 34px; padding-block: .26em; }
+  #contact { row-gap: 7px; }
+  .contact-foot { font-size: 12px; }
+}
+@media (min-width: 556px) and (max-height: 540px) {
+  :root { --nav-inset: 4px; --header-height: 48px; --pad: 3vw; }
+  .inquiry {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    gap: 3vw; padding-block: 4px;
+  }
+  .invitation h1 { font-size: min(6.9vw, 11svh); margin-bottom: .34em; }
+  .invitation p { font-size: clamp(13px, 3.7svh, 16px); line-height: 1.2; max-width: 25em; }
+  .invitation p + p { margin-top: 2svh; }
+  #contact { gap: clamp(4px, 7svh - 19px, 16px) 2.5vw; }
+  #contact label { font-size: 13px; line-height: 1.15; }
+  #contact :is(input, textarea, select) { font-size: 16px; min-height: 31px; padding-block: .2em; }
+  #contact textarea { height: clamp(34px, 19svh - 26px, 77px); }
+  .form-actions button { min-height: 36px; padding-block: .45em; }
+  .contact-foot { font-size: 12px; gap: 2vw; padding-block: 0; }
+  .contact-foot a { min-height: 34px; }
+  .contact-foot img { width: 38px; height: auto; }
 }
 
 /* The outgoing menu card and the incoming sheet share the same animated crop.
@@ -111,7 +163,6 @@
     view-transition-name: photo;
     height: 100dvh; min-height: 0; overflow: clip;
   }
-  html[data-contact-in] { scrollbar-gutter: stable; }
   html[data-contact-in] .contact-sheet .site-header { view-transition-name: none; }
   html[data-contact-in]::view-transition-group(bar) { animation: fade-bar .3s both; }
   html[data-contact-in] .inquiry { animation: lift-content .46s .57s cubic-bezier(.22,.74,.2,1) both; }
