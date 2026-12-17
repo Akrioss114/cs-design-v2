@@ -57,9 +57,7 @@ window.addEventListener('pagereveal', event => {
 
 /* Map the original case-study artwork onto the four corners of each device.
    Coordinates are in the 1672 × 941 photographic plate, clockwise from top left. */
-document.addEventListener('DOMContentLoaded', () => {
-  const photo = document.querySelector('.scene-photo');
-  if (!photo) return;
+function mountDevice(photo, preview = false) {
   const device = photo.querySelector('.device');
   const screen = device.querySelector('.display');
   const tablet = photo.classList.contains('design');
@@ -84,6 +82,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function fit() {
     const { clientWidth: width, clientHeight: height } = photo;
+    if (!width || !height) return;
+    if (preview) {
+      const scale = Math.max(width / 1672, height / 941);
+      const left = Math.min(0, Math.max(width - 1672*scale, width/2 - 1030*scale));
+      device.style.transform = 'translate(' + left + 'px,' + (height - 941*scale)/2 + 'px) scale(' + scale + ')';
+      return;
+    }
     const portrait = width / height < 1.1;
     const scale = portrait ? Math.max(width / 1160, height * .395 / 941)
       : Math.max(width / 1672, height / 941);
@@ -95,4 +100,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   fit();
   new ResizeObserver(fit).observe(photo);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const photo = document.querySelector('.scene-photo');
+  if (photo) mountDevice(photo);
 });

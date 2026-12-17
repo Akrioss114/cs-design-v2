@@ -25,24 +25,113 @@ if (menu && menuButton && typeof menu.showModal === 'function') {
   const closeButton = menu.querySelector('[data-menu-close]');
   const header = menuButton.closest('.site-header');
   const menuContact = menu.querySelector('.menu-contact');
+  const feature = menu.querySelector('.menu-feature');
+  const caption = feature.querySelector('.menu-caption');
+  const root = new URL('.', menu.querySelector('.logo').href);
+  const covers = {
+    'index.html': ['media/hero-mobile.webp'],
+    'work/': ['media/work-cover.webp', 'media/cases/display-cniime-960.webp'],
+    'what-we-do/': ['media/design-cover.webp', 'media/cases/display-analytics-960.webp'],
+    'about/': ['about/andrey.jpg', 'about/danil.jpg'],
+    'contact/': ['media/contact-envelope.svg'],
+    'case-football-analytics.html': ['media/pitch.webp'],
+    'case-sporttech-startup.html': ['media/sporttech-mobile.webp'],
+    'case-cniime.html': ['media/cniime-mobile.webp'],
+    'case-loyalty-guide.html': ['media/loyalty-mobile.webp'],
+    'case-law-firm.html': ['media/law-firm/monitor-mobile.webp']
+  };
+  const layers = new Map();
+  const current = menu.querySelector('a[aria-current="page"]') || menu.querySelector('.menu-nav a');
+  const destination = link => link.hash === '#contact' ? 'contact/' : link.pathname.slice(root.pathname.length);
+  let selected;
+
+  function loadPreview(key) {
+    if (layers.has(key) || !covers[key]) return;
+    const layer = document.createElement('span');
+    layer.className = 'menu-art';
+    layer.setAttribute('aria-hidden', 'true');
+    const images = covers[key].map(path => {
+      const img = new Image();
+      img.alt = '';
+      img.src = new URL(path, root).href;
+      return img;
+    });
+    const device = key === 'work/' || key === 'what-we-do/';
+    if (device) {
+      // Use the same perspective and screen artwork as the destination.
+      layer.classList.add(key === 'work/' ? 'work' : 'design');
+      const frame = document.createElement('span');
+      const screen = document.createElement('span');
+      frame.className = 'device';
+      screen.className = 'display';
+      screen.append(images[1]);
+      frame.append(images[0], screen);
+      layer.append(frame);
+    } else {
+      if (key === 'about/') layer.classList.add('founders');
+      layer.append(...images);
+    }
+    feature.insertBefore(layer, caption);
+    if (device) mountDevice(layer, true);
+    layers.set(key, layer);
+    Promise.all(images.map(img => img.decode())).then(() => {
+      layer.classList.add('ready');
+      if (selected === key) revealPreview(layer);
+    }).catch(() => {
+      if (selected === key) feature.querySelector('.active')?.classList.remove('active');
+      layer.remove();
+      layers.delete(key);
+    });
+  }
+
+  function revealPreview(layer) {
+    if (layer.classList.contains('active')) return;
+    feature.querySelector('.active')?.classList.remove('active');
+    layer.classList.add('active');
+  }
+
+  function showPreview(link) {
+    const key = destination(link);
+    if (!covers[key]) return;
+    selected = key;
+    loadPreview(key);
+    const layer = layers.get(key);
+    if (layer.classList.contains('ready')) revealPreview(layer);
+    feature.setAttribute('href', link.getAttribute('href'));
+    caption.textContent = link.textContent.trim();
+  }
+
+  for (const link of menu.querySelectorAll('.menu-nav a, .menu-cases a, .menu-contact, .menu-bar .logo')) {
+    const target = link.matches('.logo') ? menu.querySelector('.menu-nav a') : link;
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') showPreview(target);
+    });
+    link.addEventListener('focus', () => showPreview(target));
+    link.addEventListener('click', () => showPreview(target));
+  }
+
   let transition;
 
   function resetMenu() {
     menu.close();
     transition?.revert();
     transition = undefined;
+    selected = undefined;
+    feature.querySelector('.active')?.classList.remove('active');
     menu.removeAttribute('data-closing');
     menuButton.setAttribute('aria-expanded', 'false');
   }
 
   menuButton.hidden = false;
   menuButton.addEventListener('click', () => {
-    const image = menu.querySelector('img[data-src]');
-    if (image && !image.hasAttribute('src')) image.src = image.dataset.src;
     const bar = header.getBoundingClientRect();
     const trigger = menuButton.getBoundingClientRect();
     const contact = header.querySelector('.talk').getBoundingClientRect();
     menu.showModal();
+    showPreview(current);
+    if (matchMedia('(any-hover: hover)').matches && !navigator.connection?.saveData) {
+      Object.keys(covers).forEach(loadPreview);
+    }
     menu.scrollTop = 0;
     menuButton.setAttribute('aria-expanded', 'true');
     if (reduced.matches || !window.gsap) return;
@@ -77,7 +166,9 @@ if (menu && menuButton && typeof menu.showModal === 'function') {
     event.preventDefault();
     closeMenu();
   });
-  menu.querySelectorAll('a[href="#contact"]').forEach(link => link.addEventListener('click', resetMenu));
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a[href="#contact"]')) resetMenu();
+  });
 
   // Warm up the destination while the visitor is choosing a section.
   const prefetched = new Set();
