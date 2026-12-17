@@ -120,7 +120,11 @@
     view-transition-name: photo;
     height: 100dvh; min-height: 0; overflow: clip;
   }
+  html[data-contact-in] { scrollbar-gutter: stable; }
   html[data-contact-in] .contact-sheet .site-header { view-transition-name: none; }
+  html[data-contact-in]::view-transition-group(bar) { animation: fade-bar .3s both; }
+  html[data-contact-in] .inquiry { animation: lift-content .46s .57s cubic-bezier(.22,.74,.2,1) both; }
+  html[data-contact-in] .site-header { animation: fade-bar .2s .53s reverse both; }
   html[data-contact-in]::view-transition-group(photo) {
     animation-duration: 1.06s;
     animation-timing-function: cubic-bezier(.78, 0, .28, 1);
@@ -145,6 +149,7 @@
     .contact-sheet { animation: expand-card .75s cubic-bezier(.7,0,.25,1) backwards; }
   }
 }
-@keyframes slide-sheet { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes slide-sheet { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes lift-content { from { transform: translateY(3svh); } }
 @keyframes slide-card { to { transform: translateY(100%); } }
 @keyframes expand-card { from { clip-path: inset(14svh 34vw round 12px); } to { clip-path: inset(0 round 0); } }
