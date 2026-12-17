@@ -67,3 +67,19 @@ figcaption, .case-next figcaption, .caption > span, .footer-links,
   line-height: 1.4;
   letter-spacing: 0;
 }
+
+/* Keep leads balanced; let longer paragraphs choose natural line lengths. */
+h1, h2, h3, .page-lead, .dek, .law-heading p, .story-type { text-wrap: balance; }
+p, li, .chapter p, .law-lead p { text-wrap: pretty; }
+.scene-copy h1, .scene-copy .page-lead, .scene-copy .dek { text-wrap: balance; }
+.hero-copy p { max-width: min(100%, 25em); }
+.hero-copy p span, .page-lead span + span, p.story-type > span { display: block; text-wrap: balance; }
+@media (max-width: 760px) {
+  .hero-copy p { max-width: min(100%, 20em); }
+}
+.act-icon {
+  display: inline-block; vertical-align: middle; flex: none;
+  width: 1.16em; height: 1.16em; pointer-events: none;
+}
+a, button { -webkit-tap-highlight-color: transparent; }
+button { appearance: none; }

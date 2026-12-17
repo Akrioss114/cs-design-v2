@@ -8,26 +8,27 @@
   <link rel="icon" href="../media/logo.svg">
   <link rel="stylesheet" href="../vendor/lenis.css">
   <link rel="stylesheet" href="../studio.css?v=inter4">
-  <link rel="stylesheet" href="../site.css?v=inter4">
+  <link rel="stylesheet" href="../site.css?v=layout5">
   <script defer src="../vendor/gsap.min.js"></script>
   <script defer src="../vendor/ScrollTrigger.min.js"></script>
   <script defer src="../vendor/lenis.min.js"></script>
   <script defer src="../studio.js"></script>
 <link rel="stylesheet" href="../scene.css?v=inter4"><script src="../menu-entry.js"></script><link rel="preload" href="../vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../typography.css?v=inter4">
+<link rel="stylesheet" href="../typography.css?v=layout5">
+<script defer src="../line-breaks.js"></script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-ru="К содержанию">Skip to content</span></a>
 <header class="site-header">
-  <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><span data-ru="Меню">Menu</span></button><noscript><a href="../what-we-do/" aria-current="page"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
+  <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><svg aria-hidden="true" class="act-icon hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h15"/></svg><span data-ru="Меню">Menu</span></button><noscript><a href="../what-we-do/" aria-current="page"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
   <a class="logo" href="../index.html" aria-label="CS. Creative Studio"><img src="../media/logo.svg" alt="CS." width="56" height="28"></a>
-  <div class="tools"><button id="lang" type="button" aria-label="Переключить на русский">RU</button><a class="talk" href="#contact"><span data-ru="Связаться">Contact</span></a></div>
+  <div class="tools"><button id="lang" type="button" aria-label="Переключить на русский">RU</button><a class="talk" href="#contact"><span data-ru="Связаться">Contact</span><svg aria-hidden="true" class="act-icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
 </header>
 <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title" data-lenis-prevent>
   <div class="menu-bar">
-    <button class="menu-button" type="button" data-menu-close autofocus><span data-ru="Закрыть">Close</span><span class="menu-icon menu-icon--close" aria-hidden="true"></span></button>
+    <button class="menu-button" type="button" data-menu-close autofocus><span data-ru="Закрыть">Close</span><svg aria-hidden="true" class="act-icon close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     <a class="logo" href="../index.html" aria-label="CS. Creative Studio"><img src="../media/logo.svg" alt="CS." width="56" height="28"></a>
-    <a class="menu-contact" href="#contact"><span data-ru="Связаться">Contact</span></a>
+    <a class="menu-contact" href="#contact"><span data-ru="Связаться">Contact</span><svg aria-hidden="true" class="act-icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
   </div>
   <div class="menu-body">
     <nav class="menu-nav" aria-labelledby="menu-title">
@@ -62,13 +63,13 @@
   </div>
   <div class="scene-copy"><div class="service-heading">
     <p class="page-label"><span data-ru="Что мы делаем">What we do</span></p>
-    <h1><span data-ru="Проектируем то, чем пользуются.">We design what people use.</span></h1>
+    <h1><span data-ru="Проектируем то, чем пользуются">We design what people use</span></h1>
     <p class="page-lead"><span data-ru="CS. объединяет стратегию, дизайн и разработку, чтобы запускать сайты и цифровые продукты.">CS. brings strategy, brand and development together to launch websites and digital products.</span></p>
-    <a class="outline-link" href="#services"><span data-ru="Смотреть услуги">Explore services</span></a>
+    <a class="outline-link" href="#services"><span data-ru="Смотреть услуги">Explore services</span><svg aria-hidden="true" class="act-icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
   </div></div>
 </section>
 <section id="services" class="section service-scenarios">
-  <div data-reveal><h2><span data-ru="С чем мы помогаем">Where we can help</span></h2><p class="page-lead"><span data-ru="Начинаем с решения, которое вам предстоит принять. От него зависит состав работ.">Start with the decision you’re facing. We’ll shape the work around it.</span></p></div>
+  <div data-reveal><h2><span data-ru="С чем мы помогаем">Where we can help</span></h2><p class="page-lead"><span data-ru="Начинаем с решения, которое вам предстоит принять.">Start with the decision you’re facing.</span> <span data-ru="От него зависит состав работ.">We’ll shape the work around it.</span></p></div>
   <div class="scenario-grid"><article data-reveal><h3><span data-ru="Определить, куда развивать идею">Give a new idea a clear direction</span></h3><p><span data-ru="Когда проблема понятна, а предложение ещё формируется, мы изучаем аудиторию, уточняем позиционирование и прототипируем ключевой сценарий. Так появляется гипотеза, которую можно проверить.">When you know the problem but the offer is still fuzzy, we map the audience, find the strongest positioning and prototype the key journey. You get a direction you can test.</span></p></article>
 <article data-reveal><h3><span data-ru="Запустить бренд и сайт">Launch a brand and website together</span></h3><p><span data-ru="Разрабатываем айдентику, структуру страниц и визуальный язык вместе. Так бренд звучит последовательно от первого знакомства до заявки.">We build the identity, page structure and visual language together so the experience feels consistent from the first impression to the first enquiry.</span></p></article>
 <article data-reveal><h3><span data-ru="Упростить сложный продукт">Make a complex product easier to use</span></h3><p><span data-ru="Превращаем большие объёмы данных и сложные процессы в понятные интерфейсы. Вместе выбираем главные сценарии и собираем вокруг них дизайн-систему.">We turn dense data and complicated workflows into interfaces people can learn. Together, we prioritise the flows that matter and build a design system around them.</span></p></article>
@@ -79,9 +80,9 @@
 <div data-reveal><h3><span data-ru="Дизайн">Design</span></h3><ul><li><span data-ru="Айдентика и визуальный язык">Brand identity & visual language</span></li><li><span data-ru="UX/UI сайтов и приложений">UX/UI for websites and apps</span></li><li><span data-ru="Дизайн-системы и анимация">Design systems & motion</span></li></ul></div>
 <div data-reveal><h3><span data-ru="Разработка">Development</span></h3><ul><li><span data-ru="Адаптивный фронтенд">Responsive frontend</span></li><li><span data-ru="No-code и заказная разработка">No-code & custom implementation</span></li><li><span data-ru="Запуск, тестирование и поддержка">Launch, QA & ongoing support</span></li></ul></div></div>
 </section>
-<section class="section service-proof"><div data-reveal><h2><span data-ru="Недавние проекты">Recent work</span></h2><a class="outline-link" href="../work/"><span data-ru="Всё портфолио">See the portfolio</span></a></div>
+<section class="section service-proof"><div data-reveal><h2><span data-ru="Недавние проекты">Recent work</span></h2><a class="outline-link" href="../work/"><span data-ru="Всё портфолио">See the portfolio</span><svg aria-hidden="true" class="act-icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   <div class="proof-grid"><article data-reveal><a href="../case-football-analytics.html"><div class="frame"><img src="../media/football.webp" alt="" width="1000" height="660" loading="lazy" decoding="async"></div><h3><span data-ru="Футбольная аналитика">Football analytics</span></h3><p><span data-ru="Сделали матчевые данные понятными для профессиональных клубов.">Making complex match data usable for professional clubs.</span></p></a></article><article data-reveal><a href="../case-cniime.html"><div class="frame"><picture><source media="(max-width: 700px)" sizes="100vw" srcset="../media/cniime-mobile.webp 800w, ../media/cniime.webp 1150w"><img src="../media/cniime.webp" alt="" width="1000" height="660" loading="lazy" decoding="async"></picture></div><h3><span data-ru="ЦНИИМЭ">CNIIME</span></h3><p><span data-ru="Единый визуальный язык для исследовательского института и его сайта.">One visual system for a research institute and its website.</span></p></a></article></div>
 </section>
 </main>
-<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект.">Let’s talk.</span></h2><div><a href="https://t.me/crazysteaks">Telegram</a><a href="mailto:email@gmail.com"><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567">+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="../privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer>
+<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект">Let’s talk</span></h2><div><a href="https://t.me/crazysteaks"><svg aria-hidden="true" class="act-icon plane" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/></svg><span>Telegram</span></a><a href="mailto:email@gmail.com"><svg aria-hidden="true" class="act-icon email" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567"><svg aria-hidden="true" class="act-icon phone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.8 3H4.6C3.5 3 3 3.8 3.1 5 4 14 10 20 19 20.9c1.2.1 2-.4 2-1.5v-3.2l-5-2-2 2a16 16 0 0 1-6.2-6.2l2-2z"/></svg>+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="../privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer>
 </body></html>

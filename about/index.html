@@ -8,9 +8,9 @@
   <link rel="icon" href="../media/logo.svg">
   <link rel="stylesheet" href="../vendor/lenis.css">
   <link rel="stylesheet" href="../studio.css?v=inter4">
-  <link rel="stylesheet" href="../site.css?v=inter4">
+  <link rel="stylesheet" href="../site.css?v=layout5">
   <link rel="stylesheet" href="../scene.css?v=inter4">
-  <link rel="stylesheet" href="about.css?v=inter4">
+  <link rel="stylesheet" href="about.css?v=layout5">
   <script defer src="../vendor/gsap.min.js"></script>
   <script defer src="../vendor/ScrollTrigger.min.js"></script>
   <script defer src="../vendor/lenis.min.js"></script>
@@ -18,20 +18,21 @@
   <script defer src="about.js?v=9886b21-2"></script>
   <script src="../menu-entry.js"></script>
 <link rel="preload" href="../vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../typography.css?v=inter4">
+<link rel="stylesheet" href="../typography.css?v=layout5">
+<script defer src="../line-breaks.js"></script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-ru="К содержанию">Skip to content</span></a>
 <header class="site-header">
-  <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><span data-ru="Меню">Menu</span></button><noscript><a href="../what-we-do/"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
+  <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><svg aria-hidden="true" class="act-icon hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h15"/></svg><span data-ru="Меню">Menu</span></button><noscript><a href="../what-we-do/"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
   <a class="logo" href="../index.html" aria-label="CS. Creative Studio"><img src="../media/logo.svg" alt="CS." width="56" height="28"></a>
-  <div class="tools"><button id="lang" type="button" aria-label="Переключить на русский">RU</button><a class="talk" href="#contact"><span data-ru="Связаться">Contact</span></a></div>
+  <div class="tools"><button id="lang" type="button" aria-label="Переключить на русский">RU</button><a class="talk" href="#contact"><span data-ru="Связаться">Contact</span><svg aria-hidden="true" class="act-icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
 </header>
 <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title" data-lenis-prevent>
   <div class="menu-bar">
-    <button class="menu-button" type="button" data-menu-close autofocus><span data-ru="Закрыть">Close</span><span class="menu-icon menu-icon--close" aria-hidden="true"></span></button>
+    <button class="menu-button" type="button" data-menu-close autofocus><span data-ru="Закрыть">Close</span><svg aria-hidden="true" class="act-icon close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     <a class="logo" href="../index.html" aria-label="CS. Creative Studio"><img src="../media/logo.svg" alt="CS." width="56" height="28"></a>
-    <a class="menu-contact" href="#contact"><span data-ru="Связаться">Contact</span></a>
+    <a class="menu-contact" href="#contact"><span data-ru="Связаться">Contact</span><svg aria-hidden="true" class="act-icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
   </div>
   <div class="menu-body">
     <nav class="menu-nav" aria-labelledby="menu-title">
@@ -63,9 +64,9 @@
       <div class="masthead">
         <h1>
           <span class="type-row"><span data-ru="С вами работают">Work directly</span></span>
-          <span class="type-row"><span data-ru="основатели студии.">with the founders.</span></span>
+          <span class="type-row"><span data-ru="основатели студии">with the founders</span></span>
         </h1>
-        <a class="read-on" href="#story"><span data-ru="Наша история">Our story</span> <span aria-hidden="true">↓</span></a>
+        <a class="read-on" href="#story"><span data-ru="Наша история">Our story</span> <svg aria-hidden="true" class="act-icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
       </div>
     </div>
   </section>
@@ -90,16 +91,16 @@
         <img loading="lazy" decoding="async" src="../media/cases/football-analytics-hero-product.webp" alt="">
       </div>
       <h2 data-ru="На одном поле">On the same pitch</h2>
-      <span class="film-year">Bayes Technology <span aria-hidden="true">↗</span></span>
+      <span class="film-year">Bayes Technology <svg aria-hidden="true" class="act-icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </a>
     <div class="story-copy">
       <p class="byline" data-ru="2020 · Bayes Technology">2020 · Bayes Technology</p>
-      <p class="story-type" data-reveal data-ru="Как тренеру сравнить двух игроков перед матчем? В Bayes Technology мы вместе искали ответ на этот вопрос.">How does a coach compare two players before a match? At Bayes Technology, we worked on that question together.</p>
+      <p class="story-type" data-reveal><span data-ru="Как тренеру сравнить двух игроков перед матчем?">How does a coach compare two players before a match?</span> <span data-ru="В Bayes Technology мы вместе искали ответ на этот вопрос">At Bayes Technology, we worked on that question together</span></p>
       <p class="detail" data-reveal data-ru="Андрей руководил разработкой продукта, Данил отвечал за развитие бизнеса. Для футбольных клубов мы проектировали инструменты, которые помогали тренерам оценивать игроков, а скаутам искать таланты.">Andrey led product development and Danil led business development. We designed tools for football clubs so coaches could assess their players and scouts could spot new talent.</p>
     </div>
   </section>
   <section class="people" id="founders">
-    <h2 class="byline" data-ru="Основатели CS.">The founders of CS.</h2>
+    <h2 class="byline" data-ru="Основатели CS">The founders of CS</h2>
     <article id="andrey">
       <div class="portrait"><img loading="lazy" decoding="async" src="andrey.jpg" alt="Andrey Makarov"></div>
       <div class="bio" data-reveal>
@@ -119,7 +120,7 @@
   </section>
   <section class="now">
     <p class="byline" data-ru="Сегодня · CS. Creative Studio">Today · CS. Creative Studio</p>
-    <h2 class="story-type" data-reveal data-ru="Мы основали Creative Studio, чтобы вместе с клиентами проектировать и разрабатывать сайты и приложения.">We founded Creative Studio to design and build websites and apps alongside our clients.</h2>
+    <h2 class="story-type" data-reveal data-ru="Мы основали Creative Studio, чтобы вместе с клиентами проектировать и разрабатывать сайты и приложения">We founded Creative Studio to design and build websites and apps alongside our clients</h2>
     <div class="projects-row">
       <a href="../case-law-firm.html"><figure><picture><source media="(max-width: 700px)" sizes="100vw" srcset="../media/law-firm/monitor-mobile.webp 1280w, ../media/law-firm/monitor.webp 2090w"><img loading="lazy" src="../media/law-firm/monitor.webp" alt=""></picture><figcaption data-ru="Юридическая компания">Law firm</figcaption></figure></a>
       <a href="../case-cniime.html"><figure><picture><source media="(max-width: 700px)" srcset="../media/cases/cniime-identity-forest-mobile.webp"><img loading="lazy" src="../media/cases/cniime-identity-forest.webp" alt=""></picture><figcaption data-ru="ЦНИИМЭ">CNIIME</figcaption></figure></a>
@@ -128,9 +129,9 @@
       <a href="../case-football-analytics.html"><figure><img loading="lazy" src="../media/football.webp" alt=""><figcaption data-ru="Футбольная аналитика">Football analytics</figcaption></figure></a>
     </div>
     <div class="rail-nav">
-      <a href="../work/"><span data-ru="Все проекты">All projects</span> ↗</a>
-      <button type="button"><span class="visually-hidden" data-ru="Предыдущий проект">Previous project</span><span aria-hidden="true">←</span></button>
-      <button type="button"><span class="visually-hidden" data-ru="Следующий проект">Next project</span><span aria-hidden="true">→</span></button>
+      <a href="../work/"><span data-ru="Все проекты">All projects</span><svg aria-hidden="true" class="act-icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button"><span class="visually-hidden" data-ru="Предыдущий проект">Previous project</span><svg aria-hidden="true" class="act-icon prev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+      <button type="button"><span class="visually-hidden" data-ru="Следующий проект">Next project</span><svg aria-hidden="true" class="act-icon next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
     </div>
   </section>
   <section id="process" aria-labelledby="process-name">
@@ -174,5 +175,5 @@
     </div>
   </section>
 </main>
-<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект.">Let’s talk.</span></h2><div><a href="https://t.me/crazysteaks">Telegram</a><a href="mailto:email@gmail.com"><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567">+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="../privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer>
+<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект">Let’s talk</span></h2><div><a href="https://t.me/crazysteaks"><svg aria-hidden="true" class="act-icon plane" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/></svg><span>Telegram</span></a><a href="mailto:email@gmail.com"><svg aria-hidden="true" class="act-icon email" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567"><svg aria-hidden="true" class="act-icon phone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.8 3H4.6C3.5 3 3 3.8 3.1 5 4 14 10 20 19 20.9c1.2.1 2-.4 2-1.5v-3.2l-5-2-2 2a16 16 0 0 1-6.2-6.2l2-2z"/></svg>+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="../privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer>
 </body></html>

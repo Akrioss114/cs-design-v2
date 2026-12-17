@@ -44,13 +44,7 @@ html { scroll-padding-top: calc(var(--header-height) + var(--nav-inset) + 14px);
 }
 .menu-button:hover { background: #ffffff14; }
 .site-header :focus-visible, .site-menu :focus-visible { outline-color: var(--nav-accent); }
-.menu-icon { width: 14px; height: 10px; position: relative; }
-.menu-icon::before, .menu-icon::after {
-  content: ""; width: 14px; height: 1px; background: currentColor;
-  position: absolute; left: 0; top: 2px;
-}
-.menu-icon::after { top: 7px; }
-.menu-icon--close::before, .menu-icon--close::after { top: 4px; transform: rotate(45deg); }
+
 .menu-icon--close::after { transform: rotate(-45deg); }
 
 html:has(.site-menu[open]) { overflow: hidden; }
@@ -104,9 +98,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   transition: background-color .25s, color .25s, transform .35s var(--ease-out);
 }
 .outline-link:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
-.studio .outline-link:hover { background: var(--paper); color: var(--ink); }
-.gallery-next, .home-studio .outline-link, .home-about .outline-link { margin-top: 32px; }
-.home-about h2 { max-width: 15ch; }
+.gallery-next { margin-top: 32px; }
 .page-intro { padding-bottom: 0; }
 .page-intro h1, .service-hero h1 {
   font-size: clamp(60px,8vw,146px); line-height: .94;
@@ -205,4 +197,35 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .menu-button { padding-inline:7px; }
   .site-header .tools { gap:0; }
   .menu-contact,.site-header .talk { padding-inline:7px; font-size:13px; }
+}
+
+.hero-cta, .outline-link, .visit-site, .rail-nav a, .end a { display:inline-flex; align-items:center; gap:.8em; }
+.site-header .talk, .menu-contact { gap:.4em; }
+.end a { gap:.6em; }
+.menu-button .act-icon { width:20px; height:20px; }
+.rail-nav button { display:grid; place-items:center; }
+.rail-nav button .act-icon { width:21px; height:21px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  a .act-icon, button .act-icon { transition:transform .25s var(--ease-out); }
+  a:hover .out { transform:translate(2px,-2px); }
+  a:hover .down { transform:translateY(3px); }
+  button:enabled:hover .prev { transform:translateX(-2px); }
+  button:enabled:hover .next { transform:translateX(2px); }
+}
+@media (max-width:760px) {
+  .site-header, .menu-bar { padding-inline:9px; gap:4px; }
+  .menu-button, .site-header .talk, .menu-contact, .hero-cta, .end a, .rail-nav a { min-height:44px; }
+  .menu-button { gap:7px; padding-inline:10px; }
+  .site-header .tools { gap:2px; }
+  .site-header .talk, .menu-contact { padding:0; width:44px; height:44px; color:var(--nav-ink); background:var(--nav-accent); }
+  .site-header .talk .act-icon, .menu-contact .act-icon { width:20px; height:20px; }
+  .site-header .talk span, .menu-contact span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .end > div { gap:2px; }
+  .end a { gap:12px; }
+  .end a .act-icon { width:20px; height:20px; }
+  .hero-cta, .outline-link { gap:14px; }
+}
+@media (max-width:360px) {
+  .menu-button { width:44px; justify-content:center; padding:0; }
+  .menu-button span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
 }
