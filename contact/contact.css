@@ -137,7 +137,20 @@
   #contact { row-gap: 7px; }
   .contact-foot { font-size: 12px; }
 }
-@media (min-width: 556px) and (max-height: 540px) {
+/* Compact browser windows with little vertical room. */
+@media (max-width: 479px) and (max-height: 530px) {
+  .inquiry { gap: 9px; }
+  .invitation h1 { font-size: 28px; margin-bottom: 6px; }
+  .invitation { font-size: 13px; line-height: 1.2; }
+  .invitation p { display: inline; font-size: inherit; }
+  .direct { white-space: nowrap; }
+  #contact { row-gap: 5px; }
+  #contact :is(input, textarea, select) { min-height: 30px; padding-block: .18em; }
+  #contact textarea { height: 34px; }
+  .form-actions button { min-height: 38px; padding-block: .4em; }
+  .contact-foot a { min-height: 23px; }
+}
+@media (min-width: 480px) and (max-height: 540px) {
   :root { --nav-inset: 4px; --header-height: 48px; --pad: 3vw; }
   .inquiry {
     grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
@@ -151,9 +164,16 @@
   #contact :is(input, textarea, select) { font-size: 16px; min-height: 31px; padding-block: .2em; }
   #contact textarea { height: clamp(34px, 19svh - 26px, 77px); }
   .form-actions button { min-height: 36px; padding-block: .45em; }
-  .contact-foot { font-size: 12px; gap: 2vw; padding-block: 0; }
+  .contact-foot { display: flex; font-size: 12px; gap: 1.5vw; padding-block: 0; }
   .contact-foot a { min-height: 34px; }
   .contact-foot img { width: 38px; height: auto; }
+}
+@media (min-width: 480px) and (max-width: 555px) and (max-height: 540px) {
+  .invitation h1 { font-size: min(6.6vw, 10svh); }
+  .invitation p { font-size: 13px; }
+  #contact label { font-size: 12px; }
+  #contact :is(input, select) { letter-spacing: -.055em; }
+  .contact-foot img { width: 32px; }
 }
 
 /* The outgoing menu card and the incoming sheet share the same animated crop.
