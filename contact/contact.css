@@ -119,7 +119,7 @@
   html[data-contact-in]::view-transition-group(photo) {
     animation-duration: 1.06s;
     animation-timing-function: cubic-bezier(.78, 0, .28, 1);
-    background: var(--envelope);
+    background: #ff7658 url("../media/contact-envelope.svg") center / cover no-repeat;
   }
   html[data-contact-in]::view-transition-old(photo) {
     /* Retain the menu card geometry, never its case-study artwork. */
