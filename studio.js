@@ -210,6 +210,68 @@ if (filters.length) {
   window.addEventListener('popstate', applyFilter);
 }
 
+// The still image covers the whole opening timeline. The video source is
+// attached only once that timeline and any incoming page transition finish.
+function prepareHoney() {
+  const film = hero.querySelector('.hero-film');
+  if (!film || !window.IntersectionObserver) return;
+
+  const network = navigator.connection;
+  let visible = false, picked = false, active = true;
+  let generation = 0;
+  function update() {
+    const allowed = !reduced.matches && !network?.saveData;
+    const token = ++generation;
+    if (!active || !allowed || !visible || document.hidden || menu?.open) {
+      film.pause();
+      if (!allowed) film.classList.remove('playing');
+      return;
+    }
+    if (!picked) {
+      film.muted = true;
+      film.src = film.dataset.src;
+      picked = true;
+    }
+    // A blocked autoplay or failed decode leaves the existing cover in place.
+    film.play().then(() => {
+      if (token !== generation) return;
+      const show = () => {
+        if (token === generation && !film.paused) film.classList.add('playing');
+      };
+      if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(show);
+      else requestAnimationFrame(show);
+    }).catch(() => {
+      if (token === generation) film.classList.remove('playing');
+    });
+  }
+  film.addEventListener('error', () => film.classList.remove('playing'));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }, { rootMargin: '-96px 0px 0px' }).observe(hero);
+  if (menu) new MutationObserver(update).observe(menu, {attributes:true, attributeFilter:['open']});
+  reduced.addEventListener('change', update);
+  network?.addEventListener?.('change', update);
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pagehide', () => { active = false; update(); });
+  window.addEventListener('pageshow', () => { active = true; update(); });
+}
+
+let opening = false;
+let startFilm;
+if (hero) {
+  let arrival;
+  window.addEventListener('pagereveal', event => { arrival = event.viewTransition?.finished; }, { once:true });
+  startFilm = () => {
+    if (!startFilm) return;
+    startFilm = null;
+    requestAnimationFrame(() => Promise.resolve(arrival).then(prepareHoney, prepareHoney));
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!opening) startFilm?.();
+  }, { once:true });
+}
+
 function openHero() {
   if (!document.body.classList.contains('intro-pending')) return;
   document.body.classList.remove('intro-pending');
@@ -219,9 +281,12 @@ function openHero() {
     performance.getEntriesByType('navigation')[0]?.type !== 'reload';
   const words = document.createElement('div');
   const events = new AbortController();
+  opening = true;
   function finish() {
     words.remove();
     events.abort();
+    opening = false;
+    startFilm?.();
   }
   const intro = gsap.timeline({ onComplete: finish, onInterrupt: finish });
   const expand = showWords ? .8 : 0;
