@@ -7,9 +7,15 @@
 <link rel="stylesheet" href="workflow.css?v=4">
 <script defer src="workflow.js?v=1"></script>
 <style>
-  .hero-film { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; opacity:0; transition:opacity .8s ease-in-out }
+  /* Both layers use the same camera framing, including on portrait screens. */
+  .hero .cover img, .hero-film { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50% }
+  .hero-film { pointer-events:none; opacity:0; transition:opacity .12s linear }
   .hero-film.playing { opacity:1 }
-  @media (max-aspect-ratio: 1/1) { .hero-film { object-position: 79% center } }
+  /* Reuse one small grain tile, so the video codec only has to encode the waves. */
+  .hero .backdrops::after {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.105;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' d='M0 0h164v164H0z'/%3E%3C/svg%3E");
+  }
   @media (prefers-reduced-motion:reduce) { .hero-film { display:none } }
   .legal { flex-wrap:wrap }
 </style>
@@ -55,7 +61,7 @@
     </div>
   </div>
 </dialog>
-<main id="main"><section class="hero"><div class="backdrops" aria-hidden="true"><picture class="cover"><source media="(max-width:600px)" srcset="media/hero-mobile.webp"><img fetchpriority="high" src="media/hero.webp" alt=""></picture><video class="hero-film" data-src="media/honey.mp4" preload="none" muted playsinline loop disablepictureinpicture tabindex="-1"></video></div>
+<main id="main"><section class="hero"><div class="backdrops" aria-hidden="true"><picture class="cover"><img fetchpriority="high" src="media/honey-start.webp" alt=""></picture><video class="hero-film" data-src="media/honey.mp4?v=hd2" preload="none" muted playsinline loop disablepictureinpicture tabindex="-1"></video></div>
 <div class="hero-inner"><div class="hero-copy"><h1><span class="line"><span data-ru="Бренды">Brand &amp;</span></span><span class="line"><span data-ru="и продукты">product design</span></span></h1><p><span data-ru="Разрабатываем фирменный стиль.">We design brand identities.</span> <span data-ru="Проектируем и собираем сайты и приложения.">We design and build websites and apps.</span></p><a class="hero-cta" href="#work"><span data-ru="Смотреть работы">Explore our work</span></a></div>
 </div></section>
 <section class="work section" id="work"><div class="work-top"><h2><span data-ru="Избранные работы">Selected work</span></h2><div class="filters" role="group" aria-label="Project categories"><button data-filter="all" aria-pressed="true"><span data-ru="Все">All</span></button><button data-filter="brand" aria-pressed="false"><span data-ru="Бренд">Brand</span></button><button data-filter="digital" aria-pressed="false"><span data-ru="Веб">Web</span></button><button data-filter="print" aria-pressed="false"><span data-ru="Печать">Print</span></button></div></div>
