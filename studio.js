@@ -210,62 +210,64 @@ if (filters.length) {
   window.addEventListener('popstate', applyFilter);
 }
 
-function openHero() {
-  if (!document.body.classList.contains('intro-pending')) return;
-  document.body.classList.remove('intro-pending');
-  if (scrollY || location.hash || document.activeElement !== document.body) return;
+// Honey by @kaj.loevesijn (Spline, CC BY 4.0). Lightweight animated adaptation.
+// https://community.spline.design/file/f8cd66dc-3096-4026-bf50-7886d64256e4
+(() => {
+  const canvas = hero?.querySelector('.honey');
+  const button = hero?.querySelector('.motion-toggle');
+  if (!canvas || !button || !window.IntersectionObserver || !window.ResizeObserver ||
+      !window.Worker || !canvas.transferControlToOffscreen) return;
 
-  const showWords = matchMedia('(min-width: 761px) and (orientation: landscape)').matches &&
-    performance.getEntriesByType('navigation')[0]?.type !== 'reload';
-  const words = document.createElement('div');
-  const events = new AbortController();
-  function finish() {
-    words.remove();
-    events.abort();
+  const connection = navigator.connection;
+  let visible = false, paused = false, ready = false, renderer, failed = false;
+
+  function fallback() {
+    failed = true;
+    renderer?.terminate();
+    canvas.hidden = button.hidden = true;
   }
-  const intro = gsap.timeline({ onComplete: finish, onInterrupt: finish });
-  const expand = showWords ? .8 : 0;
-  const full = expand + 1.2;
-  if (showWords) {
-    words.className = 'intro-words';
-    words.setAttribute('aria-hidden', 'true');
-    const parts = lang === 'ru' ? ['Бренды и', 'продукты'] : ['Brand &', 'product', 'design'];
-    for (const part of parts) {
-      const span = document.createElement('span');
-      span.textContent = part;
-      words.append(span);
+
+  function update() {
+    if (failed) return;
+    const enabled = !reduced.matches && !connection?.saveData;
+    const run = enabled && visible && !document.hidden && !menu?.open && !paused;
+    button.hidden = !enabled || !ready;
+    canvas.hidden = !enabled;
+    if (!renderer && run) {
+      try {
+        const surface = canvas.transferControlToOffscreen();
+        renderer = new Worker('honey-worker.js?v=1');
+        renderer.onerror = fallback;
+        renderer.onmessage = ({ data }) => {
+          if (data !== 'ready') return fallback();
+          ready = true;
+          canvas.classList.add('painted');
+          update();
+        };
+        renderer.postMessage({ surface }, [surface]);
+      } catch { return fallback(); }
     }
-    hero.before(words);
-    intro.from(words.children, {
-      x: i => i === 0 ? '7vw' : 0, y: i => i === 1 && parts.length === 3 ? '7vw' : '2vw',
-      opacity: 0, stagger: .06, duration: .55, ease: 'power3.out'
-    }, 0).to(words.children, {
-      x: i => i === parts.length - 1 ? '-10vw' : '10vw', y: '5vw', duration: .72, ease: 'power2.inOut'
-    }, .68);
+    if (!renderer) return;
+    renderer.postMessage({ run, w: hero.clientWidth, h: hero.clientHeight, dpr: devicePixelRatio });
   }
 
-  // Reveal the real layout through a widening window so the type stays in place.
-  const slit = 'inset(10% 49.95% round 20px)';
-  const card = 'inset(10% 35% round 20px)';
-  if (showWords) {
-    intro.fromTo(hero, { clipPath: slit }, { clipPath: card, duration: .6, ease: 'power3.out' }, 0);
-  }
-  intro.fromTo(hero, { clipPath: showWords ? card : slit }, {
-    clipPath: 'inset(0% 0% round 0px)', duration: 1.2, ease: 'power2.inOut',
-    immediateRender: !showWords, clearProps: 'clipPath'
-  }, expand)
-    .from('.backdrops', { scale: 1.09, duration: full + .35, ease: 'power2.out', clearProps: 'transform' }, 0)
-    .from('.hero-copy', { opacity: 0, duration: .42, clearProps: 'opacity' }, showWords ? full - .36 : .12)
-    .from('.site-header, .hero-cta', {
-      opacity: 0, y: 12, stagger: .045, duration: .45, ease: 'power3.out', clearProps: 'transform,opacity'
-    }, full - .05);
-  for (const event of ['focusin', 'pointerdown', 'scroll', 'pagehide']) {
-    window.addEventListener(event, () => intro.progress(1), { signal: events.signal });
-  }
-  return finish;
-}
+  button.addEventListener('click', () => {
+    paused = !paused;
+    button.setAttribute('aria-pressed', String(paused));
+    update();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }, { rootMargin: '-96px 0px 0px' }).observe(hero);
+  new ResizeObserver(update).observe(hero);
+  if (menu) new MutationObserver(update).observe(menu, { attributes: true, attributeFilter: ['open'] });
+  reduced.addEventListener('change', update);
+  connection?.addEventListener?.('change', update);
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pageshow', update);
+})();
 
-document.addEventListener('DOMContentLoaded', () => document.body.classList.remove('intro-pending'));
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
@@ -277,13 +279,9 @@ if (window.gsap && window.ScrollTrigger) {
       gsap.ticker.lagSmoothing(0);
     }
 
-    let finishIntro;
-    if (!location.hash && !document.documentElement.hasAttribute('data-menu-entry')) {
-      if (hero) {
-        finishIntro = openHero();
-      } else if (document.querySelector('.scene-copy')) {
-        gsap.from('.scene-copy', { opacity: 0, y: 24, delay: .42, duration: .74, ease: 'power3.out', clearProps: 'transform,opacity' });
-      }
+    if (!location.hash && !document.documentElement.hasAttribute('data-menu-entry') &&
+        document.querySelector('.scene-copy')) {
+      gsap.from('.scene-copy', { opacity: 0, y: 24, delay: .42, duration: .74, ease: 'power3.out', clearProps: 'transform,opacity' });
     }
 
     for (const el of document.querySelectorAll('[data-reveal],.work-top,.project .caption,.details,.steps>div,.end h2')) {
@@ -301,7 +299,6 @@ if (window.gsap && window.ScrollTrigger) {
       });
     }
     return () => {
-      finishIntro?.();
       gsap.ticker.remove(tick);
       lenis?.destroy();
     };
