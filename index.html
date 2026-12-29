@@ -1,29 +1,21 @@
 <!doctype html>
-<html lang="en" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f2"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="description" content="CS. Creative Studio — selected brand identities, digital products and websites."><title data-ru="Creative Studio — фирменный стиль, сайты и приложения">Creative Studio — Brand identity, websites and apps</title><link rel="icon" href="media/logo.svg"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="studio.css?v=inter4"><script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script><script defer src="vendor/lenis.min.js"></script><script defer src="studio.js?v=honey1"></script><link rel="stylesheet" href="site.css?v=menu2"><link rel="stylesheet" href="scene.css?v=inter4"><script src="menu-entry.js?v=menu2"></script><link rel="preload" href="vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
+<html lang="en" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f2"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="description" content="CS. Creative Studio — selected brand identities, digital products and websites."><title data-ru="Creative Studio — фирменный стиль, сайты и приложения">Creative Studio — Brand identity, websites and apps</title><link rel="icon" href="media/logo.svg"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="studio.css?v=inter4"><script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script><script defer src="vendor/lenis.min.js"></script><script defer src="studio.js?v=menu2"></script><link rel="stylesheet" href="site.css?v=menu2"><link rel="stylesheet" href="scene.css?v=inter4"><script src="menu-entry.js?v=menu2"></script><link rel="preload" href="vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="typography.css?v=layout5">
 <link rel="stylesheet" href="studio-banner.css?v=3">
 <script defer src="studio-banner.js?v=2"></script>
 <script defer src="line-breaks.js"></script>
 <link rel="stylesheet" href="workflow.css?v=4">
 <script defer src="workflow.js?v=1"></script>
-<style>
-  .honey { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .68s ease; pointer-events:none }
-  .honey.painted { opacity:1 }
-  .motion-toggle { position:absolute; right:var(--pad); bottom:max(22px,env(safe-area-inset-bottom)); width:44px; height:44px; border:1px solid currentColor; border-radius:50%; display:grid; place-items:center; padding:0 }
-  .motion-toggle::before { content:""; width:5px; height:14px; border-inline:3px solid currentColor }
-  .motion-toggle[aria-pressed=true]::before { width:0; height:0; border:7px solid transparent; border-left:11px solid currentColor; border-right:0; margin-left:3px }
-  .motion-toggle:focus-visible { outline:2px solid currentColor; outline-offset:3px }
-  @media(hover:hover) { .motion-toggle:hover { background:var(--ink); border-color:var(--ink); color:var(--paper) } }
-  @media(prefers-reduced-motion:reduce) { .honey,.motion-toggle { display:none } }
-  @media (orientation:landscape) and (max-height:520px) {
-    .hero-inner { padding-block:90px 16px }
-    .hero h1 { font-size:clamp(42px,15svh,78px) }
-    .hero-copy p { margin-block:12px; max-width:min(36em,85%); font-size:17px }
-  }
-  .legal { flex-wrap:wrap }
-</style>
 </head>
 <body>
+<script>
+  // Keep the first paint clear while deferred scripts load.
+  if (!document.documentElement.hasAttribute('data-menu-entry') && !location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    document.body.classList.add('intro-pending');
+    setTimeout(() => document.body.classList.remove('intro-pending'), 1500);
+  }
+</script>
 <a class="skip" href="#main" data-ru="К содержанию">Skip to content</a>
 <header class="site-header">
   <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><svg aria-hidden="true" class="act-icon hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h15"/></svg><span data-ru="Меню">Menu</span></button><noscript><a href="what-we-do/"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
@@ -56,9 +48,9 @@
     </div>
   </div>
 </dialog>
-<main id="main"><section class="hero"><div class="backdrops" aria-hidden="true"><picture class="cover"><source media="(max-width:600px)" srcset="media/hero-mobile.webp"><img fetchpriority="high" src="media/hero.webp" alt=""></picture><canvas class="honey" width="1" height="1"></canvas></div>
+<main id="main"><section class="hero"><div class="backdrops" aria-hidden="true"><picture class="cover"><source media="(max-width:600px)" srcset="media/hero-mobile.webp"><img fetchpriority="high" src="media/hero.webp" alt=""></picture></div>
 <div class="hero-inner"><div class="hero-copy"><h1><span class="line"><span data-ru="Бренды">Brand &amp;</span></span><span class="line"><span data-ru="и продукты">product design</span></span></h1><p><span data-ru="Разрабатываем фирменный стиль.">We design brand identities.</span> <span data-ru="Проектируем и собираем сайты и приложения.">We design and build websites and apps.</span></p><a class="hero-cta" href="#work"><span data-ru="Смотреть работы">Explore our work</span></a></div>
-</div><button hidden class="motion-toggle" type="button" aria-pressed="false"><span class="visually-hidden" data-ru="Пауза фоновой анимации">Pause background animation</span></button></section>
+</div></section>
 <section class="work section" id="work"><div class="work-top"><h2><span data-ru="Избранные работы">Selected work</span></h2><div class="filters" role="group" aria-label="Project categories"><button data-filter="all" aria-pressed="true"><span data-ru="Все">All</span></button><button data-filter="brand" aria-pressed="false"><span data-ru="Бренд">Brand</span></button><button data-filter="digital" aria-pressed="false"><span data-ru="Веб">Web</span></button><button data-filter="print" aria-pressed="false"><span data-ru="Печать">Print</span></button></div></div>
 <div class="gallery"><article class="project" data-type="digital"><a href="case-football-analytics.html"><div class="frame"><img loading="lazy" width="1000" height="660" src="media/football.webp" alt=""></div><div class="caption"><h3 data-ru="Футбольная аналитика">Football analytics</h3><span data-ru="Аналитика матчей для клубов">Match analysis for clubs</span></div></a></article>
 <article class="project" data-type="brand digital"><a href="case-sporttech-startup.html"><div class="frame"><picture><source media="(max-width: 700px)" sizes="100vw" srcset="media/sporttech-mobile.webp 880w, media/sporttech.webp 1400w"><img loading="lazy" width="1000" height="660" src="media/sporttech.webp" alt=""></picture></div><div class="caption"><h3 data-ru="Bayes Technology">Bayes Technology</h3><span data-ru="Фирменный стиль и сайт">Brand identity and website</span></div></a></article>
@@ -114,4 +106,4 @@
   </div>
 </section>
 </main>
-<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект">Let’s talk</span></h2><div><a href="https://t.me/olenev_dl"><svg aria-hidden="true" class="act-icon plane" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/></svg><span data-ru="Написать нам">Message us</span></a><a href="mailto:email@gmail.com"><svg aria-hidden="true" class="act-icon email" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567"><svg aria-hidden="true" class="act-icon phone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.8 3H4.6C3.5 3 3 3.8 3.1 5 4 14 10 20 19 20.9c1.2.1 2-.4 2-1.5v-3.2l-5-2-2 2a16 16 0 0 1-6.2-6.2l2-2z"/></svg>+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><span class="credit"><a href="https://community.spline.design/file/f8cd66dc-3096-4026-bf50-7886d64256e4">Honey · @kaj.loevesijn</a> · <a href="https://spline.design/">Made with Spline</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span data-ru="адаптация CS">adapted by CS</span></span><a href="privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer></body></html>
+<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект">Let’s talk</span></h2><div><a href="https://t.me/olenev_dl"><svg aria-hidden="true" class="act-icon plane" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/></svg><span data-ru="Написать нам">Message us</span></a><a href="mailto:email@gmail.com"><svg aria-hidden="true" class="act-icon email" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567"><svg aria-hidden="true" class="act-icon phone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.8 3H4.6C3.5 3 3 3.8 3.1 5 4 14 10 20 19 20.9c1.2.1 2-.4 2-1.5v-3.2l-5-2-2 2a16 16 0 0 1-6.2-6.2l2-2z"/></svg>+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer></body></html>
