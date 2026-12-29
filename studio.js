@@ -217,7 +217,9 @@ function prepareHoney() {
   if (!film || !window.IntersectionObserver) return;
 
   const network = navigator.connection;
-  let visible = false, picked = false, active = true;
+  const narrow = matchMedia('(max-aspect-ratio: 73/100)');
+  const {src, portrait} = film.dataset;
+  let visible = false, picked, active = true;
   let generation = 0;
   function update() {
     const allowed = !reduced.matches && !network?.saveData;
@@ -227,10 +229,14 @@ function prepareHoney() {
       if (!allowed) film.classList.remove('playing');
       return;
     }
-    if (!picked) {
+    // The portrait file is an exact crop of the wide frame at 60% object-position.
+    // Once we have the full frame, keep it even if the device rotates again.
+    const source = !narrow.matches || !portrait || picked === src ? src : portrait;
+    if (source !== picked) {
+      film.classList.remove('playing');
       film.muted = true;
-      film.src = film.dataset.src;
-      picked = true;
+      film.src = source;
+      picked = source;
     }
     // A blocked autoplay or failed decode leaves the existing cover in place.
     film.play().then(() => {
@@ -244,12 +250,20 @@ function prepareHoney() {
       if (token === generation) film.classList.remove('playing');
     });
   }
-  film.addEventListener('error', () => film.classList.remove('playing'));
+  const header = document.querySelector('.site-header');
+  const syncHeader = () => header?.classList.toggle('over-film', !film.paused && !film.error);
+  film.addEventListener('play', syncHeader);
+  film.addEventListener('pause', syncHeader);
+  film.addEventListener('error', () => {
+    film.classList.remove('playing');
+    syncHeader();
+  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     update();
   }, { rootMargin: '-96px 0px 0px' }).observe(hero);
   if (menu) new MutationObserver(update).observe(menu, {attributes:true, attributeFilter:['open']});
+  narrow.addEventListener('change', update);
   reduced.addEventListener('change', update);
   network?.addEventListener?.('change', update);
   document.addEventListener('visibilitychange', update);

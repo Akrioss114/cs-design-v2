@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f2"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="description" content="CS. Creative Studio — selected brand identities, digital products and websites."><title data-ru="Creative Studio — фирменный стиль, сайты и приложения">Creative Studio — Brand identity, websites and apps</title><link rel="icon" href="media/logo.svg"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="studio.css?v=inter4"><script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script><script defer src="vendor/lenis.min.js"></script><script defer src="studio.js?v=honey-film1"></script><link rel="stylesheet" href="site.css?v=menu2"><link rel="stylesheet" href="scene.css?v=inter4"><script src="menu-entry.js?v=menu2"></script><link rel="preload" href="vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
+<html lang="en" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f2"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="description" content="CS. Creative Studio — selected brand identities, digital products and websites."><title data-ru="Creative Studio — фирменный стиль, сайты и приложения">Creative Studio — Brand identity, websites and apps</title><link rel="icon" href="media/logo.svg"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="studio.css?v=inter4"><script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script><script defer src="vendor/lenis.min.js"></script><script defer src="studio.js?v=wave3"></script><link rel="stylesheet" href="site.css?v=menu2"><link rel="stylesheet" href="scene.css?v=inter4"><script src="menu-entry.js?v=menu2"></script><link rel="preload" href="vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="typography.css?v=layout5">
 <link rel="stylesheet" href="studio-banner.css?v=3">
 <script defer src="studio-banner.js?v=2"></script>
@@ -9,8 +9,11 @@
 <style>
   /* Both layers use the same camera framing, including on portrait screens. */
   .hero .cover img, .hero-film { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50% }
+  @media (orientation:portrait) { .hero .cover img, .hero-film { object-position:60% 50% } }
   .hero-film { pointer-events:none; opacity:0; transition:opacity .12s linear }
   .hero-film.playing { opacity:1 }
+  /* Avoid filtering a moving video underneath the nearly opaque navigation bar. */
+  .site-header.over-film { backdrop-filter:none }
   /* Reuse one small grain tile, so the video codec only has to encode the waves. */
   .hero .backdrops::after {
     content:""; position:absolute; inset:0; pointer-events:none; opacity:.105;
@@ -61,7 +64,7 @@
     </div>
   </div>
 </dialog>
-<main id="main"><section class="hero"><div class="backdrops" aria-hidden="true"><picture class="cover"><img fetchpriority="high" src="media/honey-start.webp" alt=""></picture><video class="hero-film" data-src="media/honey.mp4?v=hd2" preload="none" muted playsinline loop disablepictureinpicture tabindex="-1"></video></div>
+<main id="main"><section class="hero"><div class="backdrops" aria-hidden="true"><picture class="cover"><img fetchpriority="high" src="media/honey-start.webp?v=wave3" alt=""></picture><video class="hero-film" data-src="media/honey.mp4?v=wave3" data-portrait="media/honey-portrait.mp4" preload="none" muted playsinline loop disablepictureinpicture tabindex="-1"></video></div>
 <div class="hero-inner"><div class="hero-copy"><h1><span class="line"><span data-ru="Бренды">Brand &amp;</span></span><span class="line"><span data-ru="и продукты">product design</span></span></h1><p><span data-ru="Разрабатываем фирменный стиль.">We design brand identities.</span> <span data-ru="Проектируем и собираем сайты и приложения.">We design and build websites and apps.</span></p><a class="hero-cta" href="#work"><span data-ru="Смотреть работы">Explore our work</span></a></div>
 </div></section>
 <section class="work section" id="work"><div class="work-top"><h2><span data-ru="Избранные работы">Selected work</span></h2><div class="filters" role="group" aria-label="Project categories"><button data-filter="all" aria-pressed="true"><span data-ru="Все">All</span></button><button data-filter="brand" aria-pressed="false"><span data-ru="Бренд">Brand</span></button><button data-filter="digital" aria-pressed="false"><span data-ru="Веб">Web</span></button><button data-filter="print" aria-pressed="false"><span data-ru="Печать">Print</span></button></div></div>
