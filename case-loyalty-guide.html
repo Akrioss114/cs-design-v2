@@ -1,16 +1,102 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loyalty guide — CS.</title><link rel="stylesheet" href="case-study.css?v=inter4"><script defer src="i18n.js?v=editor1"></script><link rel="stylesheet" href="scene.css?v=inter4"><script src="menu-entry.js?v=contact1"></script><link rel="preload" href="vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="typography.css?v=layout5">
-<script defer src="line-breaks.js"></script>
-</head><body class="case-page loyalty-guide">
-<a class="skip" href="#main"><span data-en="Skip to content" data-ru="К содержанию">Skip to content</span></a><header class="mast"><a class="brand" href="index.html" aria-label="CS."><img alt="CS." width="65" height="33" src="case-logo.svg"></a><a class="work-link" href="index.html#work"><span data-en="Selected work" data-ru="Проекты">Selected work</span></a><div class="languages"><button type="button" class="lang-switcher__item active" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" class="lang-switcher__item" data-lang="ru" lang="ru" aria-label="Русский">RU</button></div></header>
-<main id="main"><section class="scene opening">
-  <div class="scene-photo work" aria-hidden="true">
-    <div class="device">
-      <picture><source media="(max-width: 700px)" sizes="max(145vw, 71vh)" srcset="media/work-cover-mobile.webp 1200w, media/work-cover.webp 1672w"><img fetchpriority="high" src="media/work-cover.webp" alt=""></picture>
-      <div class="display"><img fetchpriority="high" src="media/cases/display-loyalty-2160.webp" srcset="media/cases/display-loyalty-960.webp 960w, media/cases/display-loyalty-2160.webp 2160w" sizes="(max-aspect-ratio: 11/10) max(94vw, 47vh), max(68vw, 115vh)" alt=""></div>
+<!doctype html>
+<!-- Generated from cases/projects.json by cases/build.py. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title data-ru="Славянский — CS. Creative Studio">Slavyanskiy — CS. Creative Studio</title>
+  <meta name="description" content="We designed a leaflet and an online store page that show Slavyanskiy customers how to join the loyalty programme, earn points and spend them at checkout.">
+  <link rel="icon" href="media/logo.svg">
+  <link rel="preload" href="vendor/inter/inter-v4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css?v=inter4">
+  <link rel="stylesheet" href="site.css?v=menu2">
+  <link rel="stylesheet" href="scene.css?v=inter4">
+  <link rel="stylesheet" href="typography.css?v=pt1">
+  <link rel="stylesheet" href="cases/gallery.css?v=1">
+  <script src="menu-entry.js?v=menu2"></script>
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="studio.js?v=wave3"></script>
+  <script defer src="line-breaks.js"></script>
+  <script defer src="cases/gallery.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-ru="К содержанию">Skip to content</span></a>
+<header class="site-header">
+  <div class="header-start"><button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden><svg aria-hidden="true" class="act-icon hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h15"/></svg><span data-ru="Меню">Menu</span></button><noscript><a href="what-we-do/"><span data-ru="Что мы делаем">What we do</span></a></noscript></div>
+  <a class="logo" href="index.html" aria-label="CS. Creative Studio"><img src="media/logo.svg" alt="CS." width="56" height="28"></a>
+  <div class="tools"><button id="lang" type="button" aria-label="Переключить на русский">RU</button><a class="talk" href="contact/"><span data-ru="Связаться">Get in touch</span><svg aria-hidden="true" class="act-icon message" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.8 8.8 0 0 1-9 8.5 10 10 0 0 1-4-.9L3 21l1.5-4.7A8.1 8.1 0 0 1 3 11.5a9 8.5 0 0 1 18 0Z"/></svg></a></div>
+</header>
+<dialog class="site-menu" id="site-menu" aria-labelledby="menu-title" data-lenis-prevent>
+  <div class="menu-bar">
+    <button class="menu-button" type="button" data-menu-close autofocus><span data-ru="Закрыть">Close</span><svg aria-hidden="true" class="act-icon close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <a class="logo" href="index.html" aria-label="CS. Creative Studio"><img src="media/logo.svg" alt="CS." width="56" height="28"></a>
+    <a class="menu-contact" href="contact/"><span data-ru="Связаться">Get in touch</span><svg aria-hidden="true" class="act-icon message" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.8 8.8 0 0 1-9 8.5 10 10 0 0 1-4-.9L3 21l1.5-4.7A8.1 8.1 0 0 1 3 11.5a9 8.5 0 0 1 18 0Z"/></svg></a>
+  </div>
+  <div class="menu-body">
+    <nav class="menu-nav" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="visually-hidden"><span data-ru="Навигация">Navigation</span></h2>
+      <a href="index.html"><span data-ru="Главная">Home</span></a>
+      <a href="work/"><span data-ru="Работы">Work</span></a>
+      <a href="what-we-do/"><span data-ru="Что мы делаем">What we do</span></a>
+      <a href="about/"><span data-ru="О студии">About the studio</span></a>
+      <a href="contact/"><span data-ru="Связаться">Get in touch</span></a>
+    </nav>
+    <a class="menu-feature"><span class="menu-caption"></span></a>
+    <div class="menu-cases">
+      <h2><span data-ru="Кейсы">Case studies</span></h2>
+      <a href="case-football-analytics.html"><span data-ru="Футбольная аналитика">Football analytics</span></a>
+      <a href="case-sporttech-startup.html"><span data-ru="Bayes Technology">Bayes Technology</span></a>
+      <a href="case-cniime.html"><span data-ru="ЦНИИМЭ">CNIIME</span></a>
+      <a href="case-loyalty-guide.html" aria-current="page"><span data-ru="Славянский">Slavyanskiy</span></a>
+      <a href="case-law-firm.html"><span data-ru="Юридическая компания">Law Firm</span></a>
     </div>
   </div>
-  <div class="scene-copy"><div class="tags"><span class="case-tag" data-i18n="case.loyalty.tag.program">Loyalty Program</span><span class="case-tag" data-i18n="case.loyalty.tag.print">Print Design</span><span class="case-tag" data-i18n="case.loyalty.tag.digital">Digital Guide</span></div><h1><span data-en="Loyalty guide" data-ru="Программа лояльности">Loyalty guide</span></h1><p class="dek" data-i18n-html="case.loyalty.title">How to earn and spend points at Slavyanskiy</p></div>
-</section>
-<div class="lead-image"><img src="media/cases/slavyanskiy-guide-hero-guide.webp" alt="Digital loyalty guide cover" data-alt-en="Digital loyalty guide cover" data-alt-ru="Обложка цифрового гида" width="1424" height="745" fetchpriority="high" decoding="async"></div><div class="chapters"><section class="chapter"><h2 data-i18n="case.loyalty.problem.label">Launch</h2><p data-i18n="case.loyalty.problem.text">Slavyanskiy had opened an online grocery store and was about to launch a loyalty programme. Shoppers needed to know which purchases earned points and how to spend them.</p></section><section class="chapter"><h2 data-i18n="case.loyalty.task.label">Two formats</h2><p data-i18n="case.loyalty.task.text">Explain the same rules in two settings. In the shop, customers have a printed leaflet. Online, they need to find the answer on screen.</p></section><section class="chapter"><h2 data-i18n="case.loyalty.solution.label">Step by step</h2><p data-i18n="case.loyalty.solution.text">We redesigned both sides of the leaflet, broke the rules down into short steps and illustrated them with icons. We adapted the instructions for a page in the online store.</p></section></div><section class="gallery"><h2><span data-en="The front cover" data-ru="Лицевая сторона">The front cover</span></h2><div class="spread cols-2"><figure><img src="media/cases/slavyanskiy-guide-front-original.webp" alt="Client’s original front cover" data-alt-en="Client’s original front cover" data-alt-ru="Исходная обложка клиента" width="907" height="1280" loading="lazy" decoding="async"><figcaption><span data-en="Client’s original front cover" data-ru="Исходная обложка клиента">Client’s original front cover</span></figcaption></figure><figure><img src="media/cases/slavyanskiy-guide-front-redesign.webp" alt="Redesigned front cover" data-alt-en="Redesigned front cover" data-alt-ru="Новый дизайн обложки" width="1188" height="1680" loading="lazy" decoding="async"><figcaption><span data-en="Redesigned front cover" data-ru="Новый дизайн обложки">Redesigned front cover</span></figcaption></figure></div></section><section class="gallery"><h2><span data-en="Inside the guide" data-ru="Оборотная сторона">Inside the guide</span></h2><div class="spread cols-2"><figure><img src="media/cases/slavyanskiy-guide-back-original.webp" alt="Original page" data-alt-en="Original page" data-alt-ru="Исходная версия" width="907" height="1280" loading="lazy" decoding="async"><figcaption><span data-en="Original page" data-ru="Исходная версия">Original page</span></figcaption></figure><figure><img src="media/cases/slavyanskiy-guide-back-redesign.webp" alt="Redesigned page" data-alt-en="Redesigned page" data-alt-ru="Новая версия" width="1188" height="1680" loading="lazy" decoding="async"><figcaption><span data-en="Redesigned page" data-ru="Новая версия">Redesigned page</span></figcaption></figure></div></section><section class="gallery"><h2><span data-en="From paper to web" data-ru="От печати к сайту">From paper to web</span></h2><div class="spread cols-2"><figure><img src="media/cases/slavyanskiy-guide-hero-hand.webp" alt="Printed guide in hand" data-alt-en="Printed guide in hand" data-alt-ru="Печатный гид в руках" width="864" height="1222" loading="lazy" decoding="async"></figure><figure><img src="media/cases/slavyanskiy-guide-site-top.webp" alt="Loyalty program landing page" data-alt-en="Loyalty program landing page" data-alt-ru="Страница программы лояльности" width="1840" height="1063" loading="lazy" decoding="async"></figure></div></section></main>
-<footer class="closing"><a class="case-next" href="case-law-firm.html"><span class="next-track"><span data-en="Next case study" data-ru="Следующий проект">Next case study</span><span aria-hidden="true" data-en="Next case study" data-ru="Следующий проект">Next case study</span></span><figure><picture><source media="(max-width: 700px)" sizes="100vw" srcset="media/law-firm/monitor-mobile.webp 1280w, media/law-firm/monitor.webp 2090w"><img loading="lazy" src="media/law-firm/monitor.webp" alt=""></picture><figcaption><span data-en="Law Firm" data-ru="Юридическая компания">Law Firm</span></figcaption></figure></a><div class="footer-links"><a href="index.html#work"><span data-en="All projects" data-ru="Все проекты">All projects</span></a><a href="contact/"><span data-en="Get in touch" data-ru="Связаться">Get in touch</span></a><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></div></footer></body></html>
+</dialog>
+<main id="main">
+  <article class="folio" aria-labelledby="project-title">
+    <div class="folio-intro scene-copy">
+      <div>
+        <a class="folio-index" href="work/"><span data-ru="Все проекты">All projects</span></a>
+        <h1 id="project-title" data-ru="Славянский">Slavyanskiy</h1>
+      </div>
+      <div class="folio-description">
+        <p data-ru="На листовке и в интернет-магазине «Славянского» показали, как подключиться к программе лояльности, накопить баллы и оплатить ими покупку.">We designed a leaflet and an online store page that show Slavyanskiy customers how to join the loyalty programme, earn points and spend them at checkout.</p>
+      </div>
+    </div>
+    <div class="folio-images">
+      <div class="folio-row cols-1">
+        <a href="media/cases/slavyanskiy-guide-hero-guide.webp" aria-haspopup="dialog"><img src="media/cases/slavyanskiy-guide-hero-guide.webp" width="1424" height="745" fetchpriority="high" alt="The printed guide for Slavyanskiy customers" data-alt-ru="Печатная памятка для покупателей «Славянского»"></a>
+      </div>
+      <div class="folio-row cols-2">
+        <a href="media/cases/slavyanskiy-guide-front-redesign.webp" aria-haspopup="dialog"><img src="media/cases/slavyanskiy-guide-front-redesign.webp" width="1188" height="1680" loading="lazy" decoding="async" alt="Front of the leaflet with a registration QR code" data-alt-ru="Лицевая сторона листовки с QR-кодом для регистрации"></a>
+        <a href="media/cases/slavyanskiy-guide-back-redesign.webp" aria-haspopup="dialog"><img src="media/cases/slavyanskiy-guide-back-redesign.webp" width="1188" height="1680" loading="lazy" decoding="async" alt="Back of the leaflet with the programme terms" data-alt-ru="Оборотная сторона с условиями программы"></a>
+      </div>
+      <div class="folio-row cols-1">
+        <a href="media/cases/slavyanskiy-guide-site-top.webp" aria-haspopup="dialog"><img src="media/cases/slavyanskiy-guide-site-top.webp" width="1840" height="1063" loading="lazy" decoding="async" alt="The loyalty programme page in the online store" data-alt-ru="Страница программы лояльности в интернет-магазине"></a>
+      </div>
+    </div>
+  </article>
+  <a class="case-next" href="case-law-firm.html">
+    <span class="next-track"><span data-ru="Следующий проект">Next project</span><span aria-hidden="true" data-ru="Следующий проект">Next project</span></span>
+    <figure>
+      <img src="media/law-firm/monitor-mobile.webp" loading="lazy" decoding="async" alt="">
+      <figcaption data-ru="Юридическая компания">Law Firm</figcaption>
+    </figure>
+  </a>
+</main>
+<dialog class="viewer" aria-labelledby="project-title">
+  <div class="viewer-bar">
+    <output aria-live="polite"></output>
+    <button type="button" class="viewer-close" data-ru="Закрыть" autofocus>Close</button>
+  </div>
+  <div class="viewer-stage"><img alt=""></div>
+  <div class="viewer-bar">
+    <button type="button" class="viewer-prev" data-ru="Назад">Previous</button>
+    <button type="button" class="viewer-zoom" aria-pressed="false" data-ru="Увеличить">Zoom</button>
+    <button type="button" class="viewer-next" data-ru="Далее">Next</button>
+  </div>
+</dialog>
+<footer id="contact" class="section"><div class="end"><h2><span data-ru="Обсудим проект">Let’s talk</span></h2><div><a href="https://t.me/olenev_dl"><svg aria-hidden="true" class="act-icon plane" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/></svg><span data-ru="Написать нам">Message us</span></a><a href="mailto:email@gmail.com"><svg aria-hidden="true" class="act-icon email" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span data-ru="Написать на почту">Email the studio</span></a><a href="tel:+79851234567"><svg aria-hidden="true" class="act-icon phone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.8 3H4.6C3.5 3 3 3.8 3.1 5 4 14 10 20 19 20.9c1.2.1 2-.4 2-1.5v-3.2l-5-2-2 2a16 16 0 0 1-6.2-6.2l2-2z"/></svg>+7 (985) 123-45-67</a></div></div><div class="legal"><span>© 2026 CS. Creative Studio</span><a href="privacy-policy.html"><span data-ru="Политика конфиденциальности">Privacy policy</span></a></div></footer>
+</body>
+</html>

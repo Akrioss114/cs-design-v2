@@ -1,0 +1,88 @@
+[
+  {
+    "slug": "football-analytics",
+    "title": {"ru": "Футбольная аналитика", "en": "Football analytics"},
+    "intro": {
+      "ru": "В приложении Bayes Coach тренер сравнивает двух игроков перед матчем, а скаут следит за статистикой футболиста от игры к игре.",
+      "en": "In Bayes Coach, coaches can compare two players before a match. Scouts can follow a player’s performance across several matches."
+    },
+    "images": [
+      [{"src": "cases/football-analytics-hero-product.webp", "ru": "Обзор матча в Bayes Coach", "en": "Match overview in Bayes Coach"}],
+      [{"src": "cases/display-analytics-2160.webp", "small": "cases/display-analytics-960.webp", "ru": "Схема передач и позиции игроков на поле", "en": "Passing network and player positions on the pitch"}],
+      [
+        {"src": "cases/football-analytics-frame-12.webp", "ru": "Карточка игрока и статистика матча", "en": "Player card and match statistics"},
+        {"src": "cases/football-analytics-frame-13.webp", "ru": "Состав команды и расстановка игроков", "en": "Team line-up and formation"}
+      ]
+    ]
+  },
+  {
+    "slug": "sporttech-startup",
+    "title": {"ru": "Bayes Technology", "en": "Bayes Technology"},
+    "intro": {
+      "ru": "Разработали фирменный стиль компании и её приложения Bayes Coach. Сделали сайт и презентации для футбольных клубов и инвесторов.",
+      "en": "We designed distinct identities for the company and its app, Bayes Coach, plus a website and presentations for football clubs and investors."
+    },
+    "url": "https://bayes-technology.tilda.ws",
+    "images": [
+      [{"src": "cases/sporttech-startup-website-hero.webp", "ru": "Главная страница Bayes Technology на фоне стадиона", "en": "The Bayes Technology homepage against a stadium backdrop"}],
+      [
+        {"src": "cases/sporttech-startup-frame-9.webp", "ru": "Логотип и презентация Bayes Technology", "en": "Bayes Technology logo and presentation"},
+        {"src": "cases/sporttech-startup-frame-10.webp", "ru": "Логотип и презентация Bayes Coach", "en": "Bayes Coach logo and presentation"}
+      ],
+      [{"src": "cases/sporttech-startup-frame-8.webp", "ru": "Страницы сайта с описанием футбольной аналитики", "en": "Website pages presenting the football analytics product"}]
+    ]
+  },
+  {
+    "slug": "cniime",
+    "title": {"ru": "ЦНИИМЭ", "en": "CNIIME"},
+    "intro": {
+      "ru": "Разработали фирменный стиль и сайт лесотехнического института. На сайте можно изучить архив разработок и увидеть, как машины работают в лесу.",
+      "en": "We designed a visual identity and website for a forestry engineering institute. Visitors can browse its archive of inventions and see the machines at work in the forest."
+    },
+    "url": "https://cniime.ru",
+    "images": [
+      [{"src": "cases/cniime-v1-identity.webp", "small": "cases/cniime-v1-identity-mobile.webp", "ru": "Логотип ЦНИИМЭ и фотографии лесозаготовки в фирменной графике", "en": "The institute’s logo and forestry photography in the new visual identity"}],
+      [{"src": "cases/display-cniime-1354.webp", "small": "cases/display-cniime-960.webp", "ru": "Главная страница института", "en": "The institute’s homepage"}],
+      [{"src": "cases/cniime-v1-website-mockup.webp", "ru": "Разделы сайта с архивом техники и историей института", "en": "Machinery archive and institute history pages"}],
+      [{"src": "cases/cniime-v1-harvesting.webp", "small": "cases/cniime-v1-harvesting-mobile.webp", "ru": "Лесозаготовительная машина в работе", "en": "A forestry machine at work"}]
+    ]
+  },
+  {
+    "slug": "loyalty-guide",
+    "title": {"ru": "Славянский", "en": "Slavyanskiy"},
+    "intro": {
+      "ru": "На листовке и в интернет-магазине «Славянского» показали, как подключиться к программе лояльности, накопить баллы и оплатить ими покупку.",
+      "en": "We designed a leaflet and an online store page that show Slavyanskiy customers how to join the loyalty programme, earn points and spend them at checkout."
+    },
+    "images": [
+      [{"src": "cases/slavyanskiy-guide-hero-guide.webp", "ru": "Печатная памятка для покупателей «Славянского»", "en": "The printed guide for Slavyanskiy customers"}],
+      [
+        {"src": "cases/slavyanskiy-guide-front-redesign.webp", "ru": "Лицевая сторона листовки с QR-кодом для регистрации", "en": "Front of the leaflet with a registration QR code"},
+        {"src": "cases/slavyanskiy-guide-back-redesign.webp", "ru": "Оборотная сторона с условиями программы", "en": "Back of the leaflet with the programme terms"}
+      ],
+      [{"src": "cases/slavyanskiy-guide-site-top.webp", "ru": "Страница программы лояльности в интернет-магазине", "en": "The loyalty programme page in the online store"}]
+    ]
+  },
+  {
+    "slug": "law-firm",
+    "title": {"ru": "Юридическая компания", "en": "Law Firm"},
+    "intro": {
+      "ru": "На сайте клиент выбирает юриста по отрасли или описанию проблемы и сразу видит свободное время для консультации.",
+      "en": "Clients can find a lawyer by industry or by the problem they need to solve and see available consultation times right away."
+    },
+    "url": "https://medved-law.ru/",
+    "images": [
+      [{"src": "law-firm/monitor.webp", "small": "law-firm/monitor-mobile.webp", "ru": "Сайт юридической компании на мониторе", "en": "The law firm’s website on a desktop monitor"}],
+      [
+        {"src": "law-firm/navigation.webp", "ru": "Меню с направлениями юридической практики", "en": "Navigation by legal practice"},
+        {"src": "law-firm/industries.webp", "ru": "Выбор отрасли бизнеса", "en": "Browsing by industry"}
+      ],
+      [
+        {"src": "law-firm/mobile.webp", "ru": "Главная страница на телефоне", "en": "Mobile homepage"},
+        {"src": "law-firm/about.webp", "ru": "О компании на телефоне", "en": "Mobile firm profile"},
+        {"src": "law-firm/disputes.webp", "ru": "Раздел о разрешении споров на телефоне", "en": "Mobile dispute resolution page"}
+      ],
+      [{"src": "law-firm/booking.webp", "ru": "Календарь записи на консультацию с выбором времени", "en": "Consultation calendar with available time slots"}]
+    ]
+  }
+]

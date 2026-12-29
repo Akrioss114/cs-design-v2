@@ -8,7 +8,42 @@
   font-display: swap;
 }
 
+/* PT Sans by ParaType, via @fontsource/pt-sans. License: vendor/pt-sans/OFL.txt. */
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(vendor/pt-sans/pt-sans-cyrillic-400-normal.woff2) format("woff2");
+  unicode-range: U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(vendor/pt-sans/pt-sans-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+301, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(vendor/pt-sans/pt-sans-cyrillic-700-normal.woff2) format("woff2");
+  unicode-range: U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(vendor/pt-sans/pt-sans-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+301, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
 :root {
+  --body-font: "PT Sans", Arial, sans-serif;
   font-family: Inter, "Helvetica Neue", Arial, sans-serif;
   font-synthesis: none;
   --text-size: clamp(17px, 1.45vw, 23px);
@@ -83,3 +118,12 @@ p, li, .chapter p, .law-lead p { text-wrap: pretty; }
 }
 a, button { -webkit-tap-highlight-color: transparent; }
 button { appearance: none; }
+
+/* Reading text, including both languages of the form. Display type and
+   navigation continue to inherit Inter from the root. */
+p:not(.page-label, .story-type), .discipline-grid li, .privacy__content li,
+figcaption, .caption > span, .byline, .legal, .footer__bottom,
+#contact label, #contact label :is(input, select, textarea) {
+  font-family: var(--body-font);
+  letter-spacing: normal;
+}
