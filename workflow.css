@@ -26,6 +26,8 @@
   margin: 30px auto 0;
   text-wrap: balance;
 }
+.workflow-example { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .2em; }
+.workflow-example:is(:hover, :focus-visible) { color: var(--signal); }
 .workflow-list {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
